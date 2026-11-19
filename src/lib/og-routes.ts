@@ -50,7 +50,7 @@ export const STATIC_OG_ROUTES: Readonly<Record<string, StaticOgRouteEntry>> = {
   "/verify": {
     title: "Verify",
     description:
-      "Verify your wallet on Solana devnet: three short rounds of voice, touch and motion, then one on-chain transaction.",
+      "Verify your wallet on Solana devnet: three short rounds of voice, touch and motion, then one signature.",
   },
   "/dashboard": {
     title: "Dashboard",

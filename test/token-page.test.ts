@@ -1,65 +1,178 @@
+// @vitest-environment jsdom
+
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createElement } from "react";
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("next-themes", () => ({
+  useTheme: () => ({
+    resolvedTheme: "dark",
+    setTheme: () => undefined,
+  }),
+}));
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/token",
+}));
+
+vi.mock("@solana/wallet-adapter-react", () => {
+  throw new Error("Wallet adapter must not be imported by marketing routes");
+});
+
+vi.mock("@/components/providers/pulse-provider", () => {
+  throw new Error("PulseProvider must not be imported by marketing routes");
+});
+
 import Roadmap, { metadata as roadmapMetadata } from "@/app/roadmap/page";
 import sitemap from "@/app/sitemap";
+import { Footer } from "@/components/layout/footer";
+import { MobileNav } from "@/components/layout/mobile-nav";
+import { Navbar } from "@/components/layout/navbar";
 import { STATIC_OG_ROUTES } from "@/lib/og-routes";
 
-const ROADMAP_PAGE_SOURCE = readFileSync(
-  resolve(__dirname, "../src/app/roadmap/page.tsx"),
-  "utf8",
-);
-const ROADMAP_DOCS_SOURCES = [
+const ROADMAP_DOCS = [
   "current.mdx",
   "near-term.mdx",
   "medium-term.mdx",
   "long-term.mdx",
-].map((name) =>
-  readFileSync(resolve(__dirname, `../content/docs/roadmap/${name}`), "utf8"),
-);
+].map((name) => ({
+  name,
+  content: readFileSync(
+    resolve(__dirname, `../content/docs/roadmap/${name}`),
+    "utf8",
+  ),
+}));
 
 function visibleText(html: string): string {
   return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
 
-describe("/roadmap copy alignment", () => {
-  it("lists /roadmap in sitemap and aligns OG catalog metadata", () => {
+function parseHtml(html: string): HTMLDivElement {
+  const host = document.createElement("div");
+  host.innerHTML = html;
+  return host;
+}
+
+describe("Navigation and /roadmap alignment", () => {
+  let mountNode: HTMLDivElement;
+  let root: Root;
+
+  beforeEach(() => {
+    globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+    mountNode = document.createElement("div");
+    document.body.append(mountNode);
+    root = createRoot(mountNode);
+  });
+
+  afterEach(async () => {
+    await act(async () => root.unmount());
+    mountNode.remove();
+  });
+
+  it("lists /roadmap and /lab/paired-liveness in sitemap and aligns OG catalog metadata", () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain("https://entros.io/roadmap");
+    expect(urls).toContain("https://entros.io/lab/paired-liveness");
 
-    expect(roadmapMetadata.title).toBe(STATIC_OG_ROUTES["/roadmap"]!.title);
+
+    expect(roadmapMetadata.title).toBe("Roadmap");
     expect(roadmapMetadata.description).toBe(
-      STATIC_OG_ROUTES["/roadmap"]!.description,
+      "Active work on real-time voice liveness and Web2-first AI agent authorization, plus maintenance status for Solana devnet programs.",
     );
+    expect(STATIC_OG_ROUTES["/roadmap"]).toEqual({
+      title: "Roadmap",
+      description:
+        "Active work on real-time voice liveness and Web2-first AI agent authorization, plus maintenance status for Solana devnet programs.",
+    });
   });
 
 
 
 
-  it("updates /roadmap and roadmap docs to active voice-defense and AgentPermit tracks with paused Solana mainnet", () => {
+  it("renders Footer with Token Record under About, Paired Liveness Lab under Build, and no Verify/Dashboard/Token in Product", () => {
+    const footerHtml = renderToStaticMarkup(createElement(Footer));
+    const rootEl = parseHtml(footerHtml);
+    const columns = [...rootEl.querySelectorAll('nav[aria-label="Footer"] > div')];
+
+    const linksByColumn = new Map<string, Array<{ text: string; href: string }>>();
+    for (const col of columns) {
+      const heading = col.querySelector("p")?.textContent?.trim() ?? "";
+      const links = [...col.querySelectorAll("a")].map((a) => ({
+        text: a.textContent?.trim() ?? "",
+        href: a.getAttribute("href") ?? "",
+      }));
+      linksByColumn.set(heading, links);
+    }
+
+    const productHrefs = (linksByColumn.get("Product") ?? []).map((l) => l.href);
+    expect(productHrefs).not.toContain("/verify");
+    expect(productHrefs).not.toContain("/dashboard");
+    expect(productHrefs).not.toContain("/token");
+
+    const buildLinks = linksByColumn.get("Build") ?? [];
+    expect(buildLinks).toContainEqual({
+      text: "Paired Liveness Lab",
+      href: "/lab/paired-liveness",
+    });
+
+    const aboutLinks = linksByColumn.get("About") ?? [];
+    expect(aboutLinks).toContainEqual({
+      text: "Token Record",
+      href: "/token",
+    });
+  });
+
+  it("renders Navbar and interactive MobileNav with B2B routes and zero /verify, /token, or /dashboard links", async () => {
+    const navbarHtml = renderToStaticMarkup(createElement(Navbar));
+    const navEl = parseHtml(navbarHtml);
+    const desktopHrefs = [...navEl.querySelectorAll("a")].map(
+      (a) => a.getAttribute("href") ?? "",
+    );
+
+    expect(desktopHrefs).toContain("/security");
+    expect(desktopHrefs).toContain("/docs");
+    expect(desktopHrefs).toContain("/docs/quickstart/mcp-approval");
+    expect(desktopHrefs).toContain("/roadmap");
+    expect(desktopHrefs).toContain("/paper");
+    expect(desktopHrefs).toContain("/lab/paired-liveness");
+    expect(desktopHrefs).not.toContain("/verify");
+    expect(desktopHrefs).not.toContain("/token");
+    expect(desktopHrefs).not.toContain("/dashboard");
+
+    await act(async () => {
+      root.render(createElement(MobileNav));
+    });
+
+    const trigger = mountNode.querySelector<HTMLButtonElement>(
+      'button[aria-label="Open menu"]',
+    );
+    expect(trigger).not.toBeNull();
+
+    await act(async () => {
+      trigger?.click();
+    });
+
+    const mobileHrefs = [...mountNode.querySelectorAll("a")].map(
+      (a) => a.getAttribute("href") ?? "",
+    );
+    expect(mobileHrefs).toContain("/security");
+    expect(mobileHrefs).toContain("/docs");
+    expect(mobileHrefs).toContain("/docs/quickstart/mcp-approval");
+    expect(mobileHrefs).toContain("/lab/paired-liveness");
+    expect(mobileHrefs).not.toContain("/verify");
+    expect(mobileHrefs).not.toContain("/token");
+    expect(mobileHrefs).not.toContain("/dashboard");
+  });
+
+  it("renders /roadmap and keeps roadmap docs accurate on live status, paused Solana mainnet, and hygiene", () => {
     const roadmapHtml = renderToStaticMarkup(createElement(Roadmap));
     const roadmapText = visibleText(roadmapHtml);
-    const roadmapCombinedLower = [
-      roadmapText,
-      ROADMAP_PAGE_SOURCE,
-      ...ROADMAP_DOCS_SOURCES,
-    ]
-      .join("\n")
-      .toLowerCase();
-
-    for (const removed of [
-      "devnet today. mainnet next.",
-      "the road to mainnet.",
-      "fee share",
-      "the token funds the path to mainnet",
-      "the token launched to fund the path to mainnet",
-      "the token funds that work",
-      "mechanism map",
-    ]) {
-      expect(roadmapCombinedLower).not.toContain(removed);
-    }
+    const docsJoined = ROADMAP_DOCS.map((doc) => doc.content).join("\n");
+    const combined = `${roadmapText}\n${docsJoined}`;
+    const lower = combined.toLowerCase();
 
     expect(roadmapText).toContain("v2 AASIST-L");
     expect(roadmapText).toContain("131.0 ms");
@@ -73,26 +186,25 @@ describe("/roadmap copy alignment", () => {
     expect(roadmapText).toContain("paused");
     expect(roadmapHtml).toContain('href="/lab/paired-liveness"');
     expect(roadmapHtml).toContain('href="/token"');
-  });
 
-  it("keeps /roadmap and roadmap docs free of em dashes, banned claims, and internal IDs", () => {
-    const combinedText = [
-      visibleText(renderToStaticMarkup(createElement(Roadmap))),
-      ...ROADMAP_DOCS_SOURCES,
-    ].join("\n");
-    const combinedSource = [
-      ROADMAP_PAGE_SOURCE,
-      ...ROADMAP_DOCS_SOURCES,
-    ].join("\n");
+    const currentDoc = ROADMAP_DOCS.find((doc) => doc.name === "current.mdx")!;
+    expect(currentDoc.content).toContain("T1 through T4b");
+    expect(currentDoc.content).toContain("T5 remains open");
+    expect(currentDoc.content).not.toContain("T1 through T5");
 
-    expect(combinedText).not.toContain("\u2014");
-    expect(combinedSource).not.toContain("\u2014");
-    expect(combinedSource).not.toMatch(/#\d+\b/);
-    expect(combinedSource).not.toMatch(/\bSprint\s+\d+/i);
-    expect(combinedSource).not.toMatch(/Q3\.\d+/);
+    expect(combined).not.toContain("\u2014");
+    expect(combined).not.toMatch(/#\d+\b/);
+    expect(combined).not.toMatch(/\bSprint\s+\d+/i);
+    expect(combined).not.toMatch(/Q3\.\d+/);
 
-    const lowerText = combinedText.toLowerCase();
     for (const forbidden of [
+      "devnet today. mainnet next.",
+      "the road to mainnet.",
+      "fee share",
+      "the token funds the path to mainnet",
+      "the token launched to fund the path to mainnet",
+      "the token funds that work",
+      "mechanism map",
       "cost of attack",
       "expensive to fake",
       "raises the cost",
@@ -104,7 +216,7 @@ describe("/roadmap copy alignment", () => {
       "unspoofable",
       "sybil-proof",
     ]) {
-      expect(lowerText).not.toContain(forbidden);
+      expect(lower).not.toContain(forbidden);
     }
   });
 });

@@ -11,9 +11,17 @@ const ROADMAP_PAGE_SOURCE = readFileSync(
   resolve(__dirname, "../src/app/roadmap/page.tsx"),
   "utf8",
 );
+const ROADMAP_DOCS_SOURCES = [
+  "current.mdx",
+  "near-term.mdx",
+  "medium-term.mdx",
+  "long-term.mdx",
+].map((name) =>
+  readFileSync(resolve(__dirname, `../content/docs/roadmap/${name}`), "utf8"),
+);
 
 function visibleText(html: string): string {
-  return html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+  return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
 
 describe("/roadmap copy alignment", () => {
@@ -21,6 +29,7 @@ describe("/roadmap copy alignment", () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain("https://entros.io/roadmap");
 
+    expect(roadmapMetadata.title).toBe(STATIC_OG_ROUTES["/roadmap"]!.title);
     expect(roadmapMetadata.description).toBe(
       STATIC_OG_ROUTES["/roadmap"]!.description,
     );
@@ -28,33 +37,58 @@ describe("/roadmap copy alignment", () => {
 
 
 
-  it("replaces token-runway mainnet funding claims on /roadmap with grant and audit framing", () => {
-    const normalized = visibleText(renderToStaticMarkup(createElement(Roadmap)));
-    const lower = normalized.toLowerCase();
 
-    expect(lower).not.toContain("the token funds the path to mainnet");
-    expect(lower).not.toContain("the token launched to fund the path to mainnet");
-    expect(lower).not.toContain("the token funds that work");
+  it("updates /roadmap and roadmap docs to active voice-defense and AgentPermit tracks with paused Solana mainnet", () => {
+    const roadmapHtml = renderToStaticMarkup(createElement(Roadmap));
+    const roadmapText = visibleText(roadmapHtml);
+    const roadmapCombinedLower = [
+      roadmapText,
+      ROADMAP_PAGE_SOURCE,
+      ...ROADMAP_DOCS_SOURCES,
+    ]
+      .join("\n")
+      .toLowerCase();
 
-    expect(normalized).toContain("zero on-chain verification coupling");
-    expect(normalized).toContain(
-      "Grants and partner work carry hardening, the ceremony, and the external audit.",
-    );
-    expect(normalized).toContain(
-      "Public grants and open engineering milestones carry that work before mainnet.",
-    );
+    for (const removed of [
+      "devnet today. mainnet next.",
+      "the road to mainnet.",
+      "fee share",
+      "the token funds the path to mainnet",
+      "the token launched to fund the path to mainnet",
+      "the token funds that work",
+      "mechanism map",
+    ]) {
+      expect(roadmapCombinedLower).not.toContain(removed);
+    }
+
+    expect(roadmapText).toContain("v2 AASIST-L");
+    expect(roadmapText).toContain("131.0 ms");
+    expect(roadmapText).toContain("495.5 MB");
+    expect(roadmapText).toContain("61.84%");
+    expect(roadmapText).toContain("@entros/verify@0.7.0");
+    expect(roadmapText).toContain("@entros/pulse-sdk@4.18.1");
+    expect(roadmapText).toContain("webrtc_16k");
+    expect(roadmapText).toContain("telephony_8k");
+    expect(roadmapText).toContain("AgentPermit v2");
+    expect(roadmapText).toContain("paused");
+    expect(roadmapHtml).toContain('href="/lab/paired-liveness"');
+    expect(roadmapHtml).toContain('href="/token"');
   });
 
-  it("keeps /roadmap copy free of em dashes, banned claims, and internal IDs", () => {
+  it("keeps /roadmap and roadmap docs free of em dashes, banned claims, and internal IDs", () => {
     const combinedText = [
       visibleText(renderToStaticMarkup(createElement(Roadmap))),
+      ...ROADMAP_DOCS_SOURCES,
     ].join("\n");
     const combinedSource = [
       ROADMAP_PAGE_SOURCE,
+      ...ROADMAP_DOCS_SOURCES,
     ].join("\n");
 
     expect(combinedText).not.toContain("\u2014");
+    expect(combinedSource).not.toContain("\u2014");
     expect(combinedSource).not.toMatch(/#\d+\b/);
+    expect(combinedSource).not.toMatch(/\bSprint\s+\d+/i);
     expect(combinedSource).not.toMatch(/Q3\.\d+/);
 
     const lowerText = combinedText.toLowerCase();
@@ -67,6 +101,8 @@ describe("/roadmap copy alignment", () => {
       "price target",
       "guarantee",
       "mainnet-ready",
+      "unspoofable",
+      "sybil-proof",
     ]) {
       expect(lowerText).not.toContain(forbidden);
     }

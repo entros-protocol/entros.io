@@ -42,6 +42,11 @@ export const STATIC_OG_ROUTES: Readonly<Record<string, StaticOgRouteEntry>> = {
     description:
       "Entros Protocol: Proof-of-Personhood through Temporal Biometric Consistency. Threat model, ZK circuit, on-chain anchoring, and security analysis.",
   },
+  "/lab/paired-liveness": {
+    title: "Paired Liveness Lab",
+    description:
+      "Experimental Solana devnet paired voice, touch, and motion browser liveness prototype.",
+  },
   "/integrate": {
     title: "Integrate",
     description:
@@ -70,7 +75,7 @@ export const STATIC_OG_ROUTES: Readonly<Record<string, StaticOgRouteEntry>> = {
   "/roadmap": {
     title: "Roadmap",
     description:
-      "Live on Solana devnet with a published SDK and scoped red-team checks. Hardening, a trusted-setup ceremony, and an external audit precede mainnet.",
+      "Active work on real-time voice liveness and Web2-first AI agent authorization, plus maintenance status for Solana devnet programs.",
   },
   "/press": {
     title: "Press Kit",

@@ -6,6 +6,7 @@ import {
   DocsPage,
   DocsTitle,
 } from "fumadocs-ui/page";
+import { ArchiveSectionRedirect } from "@/components/sections/archive-section-redirect";
 import { source } from "@/lib/source";
 import { getMDXComponents } from "@/components/mdx-components";
 import {
@@ -22,6 +23,12 @@ import {
 } from "@/lib/site";
 
 type Params = { slug?: string[] };
+
+const archivedGuideSections = [
+  "three-integration-paths",
+  "where-to-start",
+  "the-shape-of-a-tier-3-read",
+];
 
 function toValidDate(value: Date | string | number | undefined): Date | undefined {
   if (value === undefined) return undefined;
@@ -43,6 +50,12 @@ export default async function Page({
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full} lastUpdate={lastUpdate}>
+      {page.url === "/docs" && (
+        <ArchiveSectionRedirect
+          destination="/docs/solana-devnet"
+          sections={archivedGuideSections}
+        />
+      )}
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody className="[&>p]:max-w-[50ch]">

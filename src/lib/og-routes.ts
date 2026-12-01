@@ -1,3 +1,4 @@
+import { product } from "@/data/product";
 import {
   normalizeOgCardContent,
   OG_DEFAULT_DESCRIPTION,
@@ -17,25 +18,42 @@ export interface StaticOgRouteEntry {
  * compiled Fumadocs tree so untrusted query strings cannot mint spoofed cards.
  */
 export const STATIC_OG_ROUTES: Readonly<Record<string, StaticOgRouteEntry>> = {
+  ...Object.fromEntries(product.map(({ path, label, description }) => [path, { title: label, description }])),
+  "/research/voice-consent-firewall": {
+    title: "Firewall technical evidence",
+    description: "See what Entros has verified in the local preview and what the blind voice evaluation will measure.",
+  },
+  "/research/devnet-security": {
+    title: "Historical browser verification tests",
+    description: "Archived security results and references for browser verification on Solana devnet.",
+  },
+  "/research/devnet-comparison": {
+    title: "Archived verification comparison",
+    description: "Archived comparison of verification approaches and dated vendor documentation for the Solana devnet era.",
+  },
+  "/badge-demo": {
+    title: "Solana devnet badge demo",
+    description: "See how the badge shows a wallet’s stored Trust Score on Solana devnet.",
+  },
+  "/gate-demo": {
+    title: "Solana devnet route gate demo",
+    description: "See how a devnet route uses wallet verification history to check access requirements.",
+  },
   "/solutions": {
-    title: "Solutions",
-    description:
-      "Entros use cases: sybil-resistant airdrops, verified governance, fair mints, creator verification, bot prevention.",
+    title: "Use cases",
+    description: "See how the Entros firewall is designed to protect account resets, refunds, and sensitive access.",
   },
   "/technology": {
-    title: "Technology",
-    description:
-      "Three paired rounds of speech and tracing, client-side proving, and the on-chain Entros Anchor. Raw motion and touch stay on the device; phrase audio leaves for transcription, never stored.",
+    title: "How the firewall works",
+    description: "Follow a sensitive agent request from the live call to an approval and a record your team can check.",
   },
   "/security": {
-    title: "Security Program",
-    description:
-      "Scoped adversarial campaigns against the verification pipeline, with attack classes, denominators, and observed results.",
+    title: "Firewall security",
+    description: "See how the Entros firewall is designed to handle call audio, uncertain results, and human approvals.",
   },
   "/compare": {
-    title: "Compare Modalities",
-    description:
-      "Compare anatomical, credential, KYC, and behavioral human verification with dated primary sources and explicit limits.",
+    title: "Compare verification approaches",
+    description: "See where live audio checks and action approvals fit alongside the security tools your app already uses.",
   },
   "/paper": {
     title: "Research Paper",
@@ -48,9 +66,8 @@ export const STATIC_OG_ROUTES: Readonly<Record<string, StaticOgRouteEntry>> = {
       "Experimental Solana devnet paired voice, touch, and motion browser liveness prototype.",
   },
   "/integrate": {
-    title: "Integrate",
-    description:
-      "Drop the EntrosVerify component into any Solana app in five lines, or wire the Pulse SDK for custom UX. On-chain reads are free.",
+    title: "Integrate Solana devnet verification",
+    description: "Use the maintained wallet verification SDK, read a wallet record, or add a devnet badge or gate.",
   },
   "/verify": {
     title: "Verify",
@@ -63,34 +80,32 @@ export const STATIC_OG_ROUTES: Readonly<Record<string, StaticOgRouteEntry>> = {
       "Your Entros Anchor details, Trust Score, verification history, and the agents registered to your wallet.",
   },
   "/agents": {
-    title: "Agent Operator Permit",
-    description:
-      "An Agent Operator Permit lets an app say yes to your agent for one action. You sign it with the owning wallet, and the app checks it and your Entros verification on devnet.",
+    title: "Solana devnet agent permits",
+    description: "The owner’s wallet can approve one action for an agent in the maintained Solana devnet flow.",
   },
   "/governance": {
-    title: "Governance Plugin",
-    description:
-      "Human-verified governance for Solana DAOs. A Realms voter-weight plugin gates votes on Entros verification, designed to keep bots, scripts, and dormant wallets out.",
+    title: "Solana devnet voter-weight plugin",
+    description: "A Realms devnet prototype that checks recent wallet verification records when calculating voting eligibility.",
   },
   "/roadmap": {
     title: "Roadmap",
-    description:
-      "Active work on real-time voice liveness and Web2-first AI agent authorization, plus maintenance status for Solana devnet programs.",
+    description: "See what the Entros developer preview covers and what’s coming for live call protection and deployment.",
   },
   "/press": {
-    title: "Press Kit",
-    description:
-      "Press kit for Entros Protocol. Logos, descriptions, and public artifacts for journalists, podcasters, and ecosystem partners.",
+    title: "Press kit",
+    description: "Company descriptions, brand assets, and product information for the Entros voice and consent firewall.",
   },
   "/manifesto": {
     title: "Manifesto",
-    description:
-      "Why Entros exists: proof that a live person stands behind a wallet, with your body kept yours, agents tied to the people who direct them, and the work shown in public.",
+    description: "Why Entros is building a firewall that keeps people in control when AI agents act.",
   },
   "/privacy": {
     title: "Privacy",
-    description:
-      "What Entros receives when you use entros.io, where it goes, how long it is kept, and what stays on your device.",
+    description: "How Entros handles data on this website and in the local voice and consent firewall preview.",
+  },
+  "/privacy/solana-devnet": {
+    title: "Solana devnet privacy notice",
+    description: "What the browser verification flow and its integration popup send and retain on Solana devnet.",
   },
   "/case-studies/realms": {
     title: "Realms Case Study",

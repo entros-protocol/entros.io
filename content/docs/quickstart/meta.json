@@ -1,4 +1,11 @@
 {
   "title": "Quickstart",
-  "pages": ["mcp-approval", "read-trust-score", "verify-popup", "next-js"]
+  "pages": [
+    "local-developer-preview",
+    "---Solana devnet---",
+    "mcp-approval",
+    "read-trust-score",
+    "verify-popup",
+    "next-js"
+  ]
 }

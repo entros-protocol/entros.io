@@ -12,9 +12,9 @@ import {
 } from "@/components/ui/button-styles";
 
 export const metadata = pageMetadata({
-  title: "Agent Operator Permit",
+  title: "Solana devnet agent permits",
   description:
-    "An Agent Operator Permit lets an app say yes to your agent for one action. You sign it with the owning wallet, and the app checks it and your Entros verification on devnet.",
+    "The owner’s wallet can approve one action for an agent in the maintained Solana devnet flow.",
   path: "/agents",
 });
 
@@ -28,15 +28,13 @@ export default function Agents() {
           <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-12 px-6 pt-28 pb-16 md:pt-36 md:pb-20 lg:flex-row lg:items-center lg:gap-16 lg:py-32">
             <div className="relative z-10 flex flex-col lg:w-1/2 lg:max-w-2xl">
               <h1 className="font-display text-5xl font-normal leading-[1.02] tracking-[-0.02em] text-foreground md:text-6xl lg:text-7xl">
-                Your agent acts<span className="text-cyan">.</span>
-                <br />
-                You approve<span className="text-cyan">.</span>
+                Solana devnet agent permits<span className="text-cyan">.</span>
               </h1>
 
               <p className="mt-7 max-w-xl text-balance text-base leading-relaxed text-foreground/70 md:mt-8 md:text-lg">
-                An Agent Operator Permit lets an app say yes to an agent for one
-                action. You sign it with the owning wallet, and the app checks
-                it and your Entros verification on devnet.
+                This Solana devnet integration binds one agent action to approval
+                from the owning wallet. For passkey approval, see the{" "}
+                <Link href="/agent-auth" className="text-cyan underline underline-offset-4">action approval guide</Link>.
               </p>
 
               <div className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">

@@ -11,9 +11,9 @@ import {
 } from "@/components/ui/button-styles";
 
 export const metadata = pageMetadata({
-  title: "Governance Plugin",
+  title: "Solana devnet voter-weight plugin",
   description:
-    "Human-verified governance for Solana DAOs. A Realms voter-weight plugin gates votes on Entros verification, designed to keep bots, scripts, and dormant wallets out.",
+    "A Realms devnet prototype that checks recent wallet verification records when calculating voting eligibility.",
   path: "/governance",
 });
 
@@ -28,9 +28,7 @@ export default function Governance() {
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
             <h1 className="font-display text-5xl font-normal leading-[1.02] tracking-[-0.02em] text-foreground md:text-6xl lg:col-span-7 lg:text-7xl">
-              Proof of presence<span className="text-cyan">,</span>
-              <br />
-              on every vote<span className="text-cyan">.</span>
+              Wallet verification for devnet voting eligibility
             </h1>
 
             <div className="lg:col-span-5">
@@ -42,7 +40,7 @@ export default function Governance() {
               <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 <Link href="/verify" className={primaryButtonClass}>
                   <span className="[text-box:trim-both_cap_alphabetic]">
-                    Verify and vote
+                    Try devnet verification
                   </span>
                   <ArrowRight className={buttonArrowClass} aria-hidden="true" />
                 </Link>
@@ -78,14 +76,14 @@ export default function Governance() {
       <section>
         <div className="mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
           <h2 className="font-display text-4xl font-normal tracking-tight text-foreground md:text-6xl md:leading-[1.05]">
-            Verified humans<span className="text-cyan">.</span>
+            Wallet-based eligibility<span className="text-cyan">.</span>
             <br />
             Verified votes<span className="text-cyan">.</span>
           </h2>
           <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/verify" className={primaryButtonClass}>
               <span className="[text-box:trim-both_cap_alphabetic]">
-                Verify and vote
+                Try devnet verification
               </span>
               <ArrowRight className={buttonArrowClass} aria-hidden="true" />
             </Link>

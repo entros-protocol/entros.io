@@ -116,7 +116,7 @@ components:
 
 Register: Site. Reason: Engineering teams, CISOs, and integrators evaluate Entros voice-liveness infrastructure, inspect empirical benchmarks, and copy SDK quickstarts across marketing pages, documentation, and reference routes.
 
-Thesis: The referent is a calibrated acoustic analyzer and hardware security front panel. The bold move is unrounded monochrome planes anchored by an 18 px pixel-grid mark, one active signal accent, and a single generative hex-profile hero waveform. The design refuses crypto-casino visual clutter, glowing text halos, decorative card borders, button outlines, drop shadows, gradients, and promotional hype.
+Thesis: The referent is a calibrated acoustic analyzer and hardware security front panel. The bold move is unrounded monochrome planes anchored by an 18 px pixel-grid mark, one active signal accent, and a call trace that meets an approval gate in the hero. The design refuses crypto-casino visual clutter, glowing text halos, decorative card borders, button outlines, drop shadows, gradients, and promotional hype.
 
 Direction: Instrument. Reason: Monochrome square geometry, hairline glyphs, and tabular technical readouts communicate calibrated security instrumentation for B2B engineering buyers.
 
@@ -174,7 +174,7 @@ Semantic colour tokens map to CSS custom properties in `src/app/globals.css`. Co
 - **Load path and scroll:** Nothing on the load path waits for an animation. Render the `Entros` wordmark immediately without scramble delays. Never hide below-the-fold images at `opacity: 0` (`RiseIn`) or start numeric readouts at `0` (`Counter`).
 - **Properties:** Animate `transform` and `opacity` for movement. Hover and focus may transition colour and background. Press scale is `0.96` where used.
 - **Reduced motion:** Every animated element and icon nudge provides an immediate static fallback under `@media (prefers-reduced-motion: reduce)` (`motion-reduce:transition-none motion-reduce:transform-none`).
-- **Signature moment:** `DriftWaveform` on `/` is the sole allowed signature moment on the site. It renders a static frame immediately under `prefers-reduced-motion: reduce` and never blocks input or first paint. All other routes carry no decorative motion loops.
+- **Signature moment:** `SignalArtwork` on `/` traces example call audio into a hardware-style gate and a held account reset. The split hero keeps the message visible beside the illustration and stacks the same composition on phones. When the illustration comes into view, a single CSS sequence delivers the signal and settles the lock. The static illustration renders immediately under `prefers-reduced-motion: reduce`.
 
 ## Voice & Content Strategy
 
@@ -186,7 +186,7 @@ Semantic colour tokens map to CSS custom properties in `src/app/globals.css`. Co
 ## Components
 
 - **Imagery stance:** Product UI, flat geometric line glyphs (`.entros-glyph` with `vector-effect: non-scaling-stroke`), and monochrome technical diagrams only. No lifestyle photography, stock art, or third-party promotional lockups.
-- **Hero component:** `EntrosMark` drawn on an `18 px` grid (rendered at `18px` or whole-pixel multiples) with `currentColor` bars and the `{colors.brand-mark}` indicator block, paired on `/` with `DriftWaveform` and one solid-fill primary CTA.
+- **Hero component:** `EntrosMark` drawn on an `18 px` grid (rendered at `18px` or whole-pixel multiples) with `currentColor` bars and the `{colors.brand-mark}` indicator block, paired on `/` with `SignalArtwork` and one solid-fill primary CTA.
 - **Typographic signature:** Tabular monospace readouts (`JetBrains Mono`, `tabular-nums`) paired with sentence-case `Inter` labels and `Geist` display titles.
 - **State signature:** A `2px` zero-blur keyboard `:focus-visible` ring (`{colors.accent-ink}` in light, `{colors.dark-accent}` in dark, `3px` under `prefers-contrast: more`) and flat square status cues always accompanied by text labels and `forced-colors` borders/fills.
 - **Buttons:** One primary CTA per section using solid high-contrast fill (`{colors.primary}` with `{colors.field}` text in light, `{colors.dark-ink}` with `{colors.dark-field}` text in dark) plus `forced-colors:border forced-colors:border-[ButtonText]`. Secondary actions use a clean neutral surface step (`{colors.surface}` or `{colors.dark-surface}`) with zero borders or outlines. Minimum tap height is `44px` (`min-h-11`). Unify wallet connect buttons across `/verify` and `/dashboard` to one shared component style.
@@ -202,7 +202,6 @@ Semantic colour tokens map to CSS custom properties in `src/app/globals.css`. Co
 - **Don't** add borders around cards or buttons, shadows, `backdrop-blur-*` glass overlays, floating `<hr>` or `border-t` section dividers, eyebrow kickers, coloured side stripes (`border-l-2`/`border-l-4`), or hover highlights on static panels.
 - **Exception (`three-typeface-split`):** `Geist` (display), `Inter` (body and UI), and `JetBrains Mono` (code, addresses, hashes, wordmark) provide a clear three-role typographic hierarchy inside the `Instrument` direction while keeping monospace strictly off prose and labels.
 - **Exception (`square-geometry`):** All interactive controls, panels, inputs, and documentation code surfaces keep `{rounded.none}` (`0px`) to align with the `18 px` `EntrosMark` grid and the `Instrument` direction's square-key family.
-- **Exception (`signature-moment`, `gradient`, `glow`):** `DriftWaveform` on `/` is permitted to use Canvas 2D linear washes and its subtle dark-mode contour bloom as the site's one signature generative visual, with an immediate static frame under `prefers-reduced-motion: reduce`. All other surfaces remain flat.
 - **Exception (`functional-timer`, `long-duration`):** `.vc-close-timer` (`2500ms` linear drain bar on `/embed/verify-popup`) renders an active auto-close countdown rather than a UI transition, stops under `prefers-reduced-motion: reduce`, and is recorded in `.agents/design-check-baseline.json`.
 - **Exception (`mobile-nav-menu`):** On the `Site` register below `1100px`, top-level navigation collapses into the `MobileNav` sheet instead of placing three to five links in a narrow `320px` floating header.
 - **Exception (`verbatim-paper-archive`):** `src/content/paper.md` archives the 2026 paired-liveness research paper verbatim for Zenodo DOI citation integrity (`scripts/check-paper-sync.mjs`) and is recorded in `.agents/design-check-baseline.json`.

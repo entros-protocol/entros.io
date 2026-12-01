@@ -24,7 +24,7 @@ export function PremiumPage() {
     <EntrosGate minTrustScore={100}>
       {/* Children render only when the connected wallet
           has an Entros Anchor with trust score >= 100 */}
-      <h1>Welcome, verified human.</h1>
+      <h1>Wallet meets the access requirements.</h1>
     </EntrosGate>
   );
 }`;
@@ -450,7 +450,7 @@ export default function GateDemo() {
                   <div className="mt-6 flex items-center gap-3">
                     <VerifiedGlyph className="h-6 w-6 shrink-0 text-foreground/85" />
                     <p className="font-display text-base font-medium tracking-tight text-foreground md:text-lg">
-                      Welcome, verified human.
+                      Wallet meets the access requirements.
                     </p>
                   </div>
                   <p className="mt-2 font-mono text-xs text-muted">

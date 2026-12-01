@@ -1,18 +1,18 @@
 ---
 title: Where Entros is today
-description: Live production voice anti-spoofing, published npm packages, Solana devnet maintenance surfaces, and the $ENTROS token record.
+description: Firewall preview status, published SDKs, and maintained browser verification.
 ---
 
-This page records what runs in production and on Solana devnet today. Commercial Voice Defense APIs, VPC sidecars, and Web2-first AgentPermit v2 remain active development tracks.
+The [developer preview](/docs/quickstart/local-developer-preview) exercises local voice scoring, passkey approval, and receipt verification. The blind voice study and production voice and consent deployment are pending.
 
-## Active production and packages
+## Published software and the earlier validator
 
 | Component | Status |
 | --- | --- |
-| Voice anti-spoofing model | Production validation enforces pinned `v2 AASIST-L` (`131.0 ms` p95 latency, `495.5 MB` RSS, `61.84%` catch rate on unseen neural TTS). |
+| Voice anti-spoofing model | The earlier browser validator enforces the pinned `v2 AASIST-L` model. |
 | [`@entros/verify`](https://www.npmjs.com/package/@entros/verify) on npm | Live at `@entros/verify@0.7.0`. Pure-MIT `@entros/verify/mcp` canonical action hashing, atomic single-use nonce store, and optional `@entros/verify/solana` chain readers. |
 | [`@entros/pulse-sdk`](https://www.npmjs.com/package/@entros/pulse-sdk) on npm | Live at `@entros/pulse-sdk@4.18.1`. Secondary browser paired-liveness and Solana devnet SDK. |
-| Public security program | `entros.io/security` publishes scoped T1 through T4b adversarial campaign results. T5 remains open. |
+| Public security program | The [historical security archive](/research/devnet-security) preserves scoped T1 through T4b campaign results. |
 
 ## Solana devnet (maintenance)
 

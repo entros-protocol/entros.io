@@ -16,9 +16,10 @@ describe("manifesto", () => {
     expect(sitemap().map((entry) => entry.url)).toContain("https://entros.io/manifesto");
   });
 
-  it("states the devnet status and the path to mainnet", () => {
-    expect(PAGE).toContain("Entros is live on Solana devnet");
-    expect(PAGE).toContain("a trusted-setup ceremony and an external audit");
+  it("states the consent and evidence boundaries", () => {
+    expect(PAGE).toContain("which action the person confirmed");
+    expect(PAGE).toContain("A passkey verifies the credential holder");
+    expect(PAGE).toContain("Publish detection results with the conditions and data");
   });
 
   /**

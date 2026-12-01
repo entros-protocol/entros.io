@@ -1,80 +1,31 @@
-# Contributing
+# Contributing to entros.io
 
-Thank you for looking at Entros.
+This repository contains the Entros website, developer docs, and the maintained browser verifier.
+Use the private reporting channels in [SECURITY.md](SECURITY.md) for security reports.
 
-**Do not report security problems here.** Read [SECURITY.md](SECURITY.md) first.
+## Proposing a change
 
-## Before you start
+Discuss changes to a public API, route, or verification flow before editing.
+Target `develop` when you open a pull request.
+Describe the change and include its verification evidence.
 
-Open an issue to describe what you want to change and wait for a reply. This applies to
-anything beyond a typo or a broken link. Entros is a protocol with on-chain state, so a
-change that looks small can alter the behaviour of a deployed program.
+## Checks
 
-## Pull requests
-
-Open your pull request against `develop`. `main` is the release branch.
-
-Keep one logical change per pull request. A smaller pull request gets reviewed sooner
-and is easier to reason about against on-chain state.
-
-Say what changed and how to test it. Commit style and branch naming are yours to
-choose.
-
-## Before you open a pull request
-
-Run the checks for the language you touched.
-
-**Rust**
+Use the Node.js version in [`.nvmrc`](.nvmrc). Install dependencies with `npm ci`.
+Install Poppler for `pdftotext`, then run these checks.
 
 ```bash
-cargo fmt --check
-cargo clippy --all-targets --all-features -- -D warnings
-cargo test
-```
-
-**TypeScript**
-
-```bash
-npm ci
 node scripts/check-paper-sync.mjs
-npm run lint
+npm run lint -- --max-warnings 0
 npm run typecheck
 npm test
 npm run build
 ```
 
-The paper check requires `pdftotext` from Poppler.
-
-**Anchor programs**
-
-```bash
-anchor build
-anchor test
-```
-
-A pull request that fails any of these will not be merged.
-
-## Standards we hold
-
-- No `unwrap()` in production Rust paths. Handle the error.
-- No `any` and no `@ts-ignore` in TypeScript. Strict mode stays on.
-- Every Anchor instruction validates every account it receives.
-- Program state lives in Program Derived Addresses, never raw keypair accounts.
-- Never commit a keypair, a `.env` file, a build artifact or `node_modules/`.
-
-## Privacy rules that bind every change
-
-Entros proves personhood without collecting biometrics. Two rules protect that and they
-are not negotiable.
-
-**Raw motion and touch recordings never leave the device.** Neither does the derived
-behavioural fingerprint. If a change transmits, logs or stores a raw sensor stream, it
-will be rejected.
-
-**Captured audio is never persisted.** It is sent for transcription and discarded.
-
-If you are unsure whether a change crosses either line, ask in the issue before writing
-the code.
+Check changed pages on phone and desktop in both themes. Use loopback fixtures for verification flows.
+Keep wallet and Pulse providers in the browser verification route group.
+Preserve existing links and the published paper assets.
+GitHub Actions runs on `develop`. The [Vercel configuration](vercel.json) skips automatic deployments from that branch.
 
 ## Licence
 

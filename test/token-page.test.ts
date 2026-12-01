@@ -80,19 +80,19 @@ describe("Navigation and /roadmap alignment", () => {
 
     expect(roadmapMetadata.title).toBe("Roadmap");
     expect(roadmapMetadata.description).toBe(
-      "Active work on real-time voice liveness and Web2-first AI agent authorization, plus maintenance status for Solana devnet programs.",
+      "See what the Entros developer preview covers and what’s coming for live call protection and deployment.",
     );
     expect(STATIC_OG_ROUTES["/roadmap"]).toEqual({
       title: "Roadmap",
       description:
-        "Active work on real-time voice liveness and Web2-first AI agent authorization, plus maintenance status for Solana devnet programs.",
+        "See what the Entros developer preview covers and what’s coming for live call protection and deployment.",
     });
   });
 
 
 
 
-  it("renders Footer with Token Record under About, Paired Liveness Lab under Build, and no Verify/Dashboard/Token in Product", () => {
+  it("keeps the footer focused on the firewall and developer docs", () => {
     const footerHtml = renderToStaticMarkup(createElement(Footer));
     const rootEl = parseHtml(footerHtml);
     const columns = [...rootEl.querySelectorAll('nav[aria-label="Footer"] > div')];
@@ -112,17 +112,14 @@ describe("Navigation and /roadmap alignment", () => {
     expect(productHrefs).not.toContain("/dashboard");
     expect(productHrefs).not.toContain("/token");
 
-    const buildLinks = linksByColumn.get("Build") ?? [];
-    expect(buildLinks).toContainEqual({
-      text: "Paired Liveness Lab",
-      href: "/lab/paired-liveness",
-    });
-
-    const aboutLinks = linksByColumn.get("About") ?? [];
-    expect(aboutLinks).toContainEqual({
-      text: "Token Record",
-      href: "/token",
-    });
+    expect(productHrefs).toEqual(["/firewall", "/agent-auth", "/vpc-sidecar", "/security"]);
+    const footerHrefs = Array.from(rootEl.querySelectorAll("a"), (link) =>
+      link.getAttribute("href"),
+    );
+    expect(footerHrefs).toContain("/docs");
+    expect(footerHrefs).not.toContain("/docs/solana-devnet");
+    expect(footerHrefs).not.toContain("/paper");
+    expect(footerHrefs).not.toContain("/token");
   });
 
   it("renders Navbar and interactive MobileNav with B2B routes and zero /verify, /token, or /dashboard links", async () => {
@@ -134,10 +131,12 @@ describe("Navigation and /roadmap alignment", () => {
 
     expect(desktopHrefs).toContain("/security");
     expect(desktopHrefs).toContain("/docs");
-    expect(desktopHrefs).toContain("/docs/quickstart/mcp-approval");
+    expect(desktopHrefs).toContain("/technology");
     expect(desktopHrefs).toContain("/roadmap");
-    expect(desktopHrefs).toContain("/paper");
-    expect(desktopHrefs).toContain("/lab/paired-liveness");
+    expect(desktopHrefs).toContain("/firewall");
+    expect(desktopHrefs).toContain("/agent-auth");
+    expect(desktopHrefs).toContain("/vpc-sidecar");
+    expect(desktopHrefs).not.toContain("/docs/solana-devnet");
     expect(desktopHrefs).not.toContain("/verify");
     expect(desktopHrefs).not.toContain("/token");
     expect(desktopHrefs).not.toContain("/dashboard");
@@ -160,8 +159,11 @@ describe("Navigation and /roadmap alignment", () => {
     );
     expect(mobileHrefs).toContain("/security");
     expect(mobileHrefs).toContain("/docs");
-    expect(mobileHrefs).toContain("/docs/quickstart/mcp-approval");
-    expect(mobileHrefs).toContain("/lab/paired-liveness");
+    expect(mobileHrefs).toContain("/technology");
+    expect(mobileHrefs).toContain("/firewall");
+    expect(mobileHrefs).toContain("/agent-auth");
+    expect(mobileHrefs).toContain("/vpc-sidecar");
+    expect(mobileHrefs).not.toContain("/docs/solana-devnet");
     expect(mobileHrefs).not.toContain("/verify");
     expect(mobileHrefs).not.toContain("/token");
     expect(mobileHrefs).not.toContain("/dashboard");
@@ -174,23 +176,22 @@ describe("Navigation and /roadmap alignment", () => {
     const combined = `${roadmapText}\n${docsJoined}`;
     const lower = combined.toLowerCase();
 
-    expect(roadmapText).toContain("v2 AASIST-L");
-    expect(roadmapText).toContain("131.0 ms");
-    expect(roadmapText).toContain("495.5 MB");
-    expect(roadmapText).toContain("61.84%");
-    expect(roadmapText).toContain("@entros/verify@0.7.0");
-    expect(roadmapText).toContain("@entros/pulse-sdk@4.18.1");
-    expect(roadmapText).toContain("webrtc_16k");
-    expect(roadmapText).toContain("telephony_8k");
-    expect(roadmapText).toContain("AgentPermit v2");
-    expect(roadmapText).toContain("paused");
-    expect(roadmapHtml).toContain('href="/lab/paired-liveness"');
-    expect(roadmapHtml).toContain('href="/token"');
+    expect(roadmapText).toContain("Live call protection");
+    expect(roadmapText).toContain("Approvals in the developer preview");
+    expect(roadmapText).toContain("Hosted service and private deployment");
+    expect(roadmapHtml).toContain('href="/docs/roadmap/current"');
+    expect(roadmapHtml).not.toContain('href="/lab/paired-liveness"');
+    expect(roadmapHtml).not.toContain('href="/token"');
 
     const currentDoc = ROADMAP_DOCS.find((doc) => doc.name === "current.mdx")!;
+    expect(currentDoc.content).toContain("v2 AASIST-L");
+    expect(currentDoc.content).toContain("@entros/verify@0.7.0");
+    expect(currentDoc.content).toContain("@entros/pulse-sdk@4.18.1");
+    expect(currentDoc.content).toContain("remain paused");
     expect(currentDoc.content).toContain("T1 through T4b");
-    expect(currentDoc.content).toContain("T5 remains open");
+    expect(currentDoc.content).toContain("](/research/devnet-security)");
     expect(currentDoc.content).not.toContain("T1 through T5");
+    expect(roadmapText).not.toMatch(/131\.0 ms|495\.5 MB|61\.84%/);
 
     expect(combined).not.toContain("\u2014");
     expect(combined).not.toMatch(/#\d+\b/);

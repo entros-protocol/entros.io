@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { buildOgImageUrl, OG_CARD_HEIGHT, OG_CARD_WIDTH } from "./og-card";
-import { CATEGORY_LINE, SITE_NAME, TWITTER_HANDLE } from "./site";
+import { SITE_NAME, TWITTER_HANDLE } from "./site";
 
 type PageMetadataOptions = {
   title: string;
@@ -22,10 +22,6 @@ export function pageMetadata({
   path,
 }: PageMetadataOptions): Metadata {
   const shareTitle = `${title} | ${SITE_NAME}`;
-  // Shared cards open with the category line so a link says what Entros is.
-  const socialDescription = description.startsWith(CATEGORY_LINE)
-    ? description
-    : `${CATEGORY_LINE} ${description}`;
   const ogImageUrl = buildOgImageUrl(path);
 
   return {
@@ -39,7 +35,7 @@ export function pageMetadata({
     },
     openGraph: {
       title: shareTitle,
-      description: socialDescription,
+      description,
       url: path,
       siteName: SITE_NAME,
       type: "website",
@@ -55,7 +51,7 @@ export function pageMetadata({
     twitter: {
       card: "summary_large_image",
       title: shareTitle,
-      description: socialDescription,
+      description,
       site: TWITTER_HANDLE,
       creator: TWITTER_HANDLE,
       images: [ogImageUrl],

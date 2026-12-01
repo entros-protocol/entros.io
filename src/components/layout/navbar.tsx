@@ -1,64 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { mainNav } from "@/data/navigation";
+import { mainNav, productNav, resourceNav } from "@/data/navigation";
 import { MobileNav } from "./mobile-nav";
-import { NavDropdown, type DropdownItem } from "./nav-dropdown";
+import { NavDropdown } from "./nav-dropdown";
 import { NavbarWordmark } from "./navbar-wordmark";
 import { GithubMark } from "./github-mark";
-
-const technologyDropdown: DropdownItem[] = [
-  {
-    label: "How It Works",
-    href: "/technology",
-    description:
-      "Architecture, acoustic anti-spoofing, and privacy boundaries.",
-  },
-  {
-    label: "Security Program",
-    href: "/security",
-    description:
-      "Scoped adversarial testing with published results.",
-  },
-  {
-    label: "Roadmap",
-    href: "/roadmap",
-    description:
-      "Active voice defense, agent authorization, and devnet status.",
-  },
-  {
-    label: "Paper (2026)",
-    href: "/paper",
-    description:
-      "Archived 2026 paired-liveness research paper.",
-  },
-  {
-    label: "Paired Liveness Lab",
-    href: "/lab/paired-liveness",
-    description:
-      "Secondary browser paired-liveness devnet prototype.",
-  },
-];
-
-const solutionsDropdown: DropdownItem[] = [
-  {
-    label: "Use Cases",
-    href: "/solutions",
-    description:
-      "Human-presence verification for voice and agent workflows.",
-  },
-  {
-    label: "Agent Permits",
-    href: "/agents",
-    description:
-      "Single-use cryptographic permits bound to exact actions.",
-  },
-  {
-    label: "Integrate",
-    href: "/integrate",
-    description:
-      "Pure-MIT verification SDKs and developer guides.",
-  },
-];
 
 export function Navbar() {
   return (
@@ -73,19 +19,19 @@ export function Navbar() {
 
           <ul className="ml-auto hidden items-center gap-8 navbar:flex">
             {mainNav.map((item) =>
-              item.label === "Technology" ? (
+              item.label === "Product" ? (
                 <li
                   key={item.href}
                   className="[&_button]:font-medium [&_button]:text-foreground [&_button:hover]:text-foreground/75"
                 >
-                  <NavDropdown label="Technology" items={technologyDropdown} />
+                  <NavDropdown label="Product" items={productNav} />
                 </li>
-              ) : item.label === "Solutions" ? (
+              ) : item.label === "Resources" ? (
                 <li
                   key={item.href}
                   className="[&_button]:font-medium [&_button]:text-foreground [&_button:hover]:text-foreground/75"
                 >
-                  <NavDropdown label="Solutions" items={solutionsDropdown} />
+                  <NavDropdown label="Resources" items={resourceNav} />
                 </li>
               ) : (
                 <li key={item.href}>
@@ -148,7 +94,7 @@ export function Navbar() {
         </Link>
 
         <Link
-          href="/docs/quickstart/mcp-approval"
+          href="/technology"
           className="
             hidden h-[46px] items-center gap-2 bg-foreground px-4
             text-sm font-medium leading-none text-background
@@ -159,7 +105,7 @@ export function Navbar() {
           "
         >
           <span className="[text-box:trim-both_cap_alphabetic]">
-            MCP Quickstart
+            See how it works
           </span>
           <ArrowRight
             className="optical-icon-nudge h-4 w-4 shrink-0"

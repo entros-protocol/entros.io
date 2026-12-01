@@ -35,9 +35,9 @@ export function AgentStatusCard({ status }: { status: AgentStatus }) {
   const { state, ownerAnchor, snapshot } = status;
   if (state.status !== "available") {
     return (
-      <div className="flex items-start gap-3 bg-background p-5 forced-colors:border forced-colors:border-[CanvasText]">
-        <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-muted" aria-hidden />
-        <p className="text-sm text-foreground/80">{failure(state.reason)}</p>
+      <div className="flex items-center gap-3 bg-background p-5 forced-colors:border forced-colors:border-[CanvasText]">
+        <XCircle className="size-4 shrink-0 text-muted" aria-hidden />
+        <p className="text-sm text-foreground/80 [text-box:trim-both_cap_alphabetic]">{failure(state.reason)}</p>
       </div>
     );
   }

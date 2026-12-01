@@ -1,3 +1,4 @@
+import { CATEGORY_LINE } from "./site";
 import {
   formatOgPathLabel,
   normalizeOgCardContent,
@@ -15,13 +16,36 @@ function descriptionFontSize(description: string): number {
   return description.length > 140 ? 23 : 25;
 }
 
+const devnetRoutes = new Set([
+  "/agents", "/badge-demo", "/dashboard", "/gate-demo", "/governance", "/integrate", "/paper", "/stats", "/verify",
+  "/case-studies/realms", "/lab/paired-liveness", "/docs/solana-devnet",
+  "/research/devnet-security", "/research/devnet-comparison", "/privacy/solana-devnet",
+]);
+
+function isDevnetCard(path: string | null): boolean {
+  if (!path) return false;
+  return devnetRoutes.has(path) || [
+    "/docs/concepts/",
+    "/docs/integrate/",
+    "/docs/reference/",
+    "/docs/quickstart/mcp-approval",
+    "/docs/quickstart/next-js",
+    "/docs/quickstart/read-trust-score",
+    "/docs/quickstart/verify-popup",
+  ].some((prefix) => path.startsWith(prefix));
+}
+
 export function renderOgCardElement(input: OgCardContent) {
   const { title, description, path } = normalizeOgCardContent(input);
   const pathLabel = formatOgPathLabel(path);
+  const devnet = isDevnetCard(path);
+  const statusLabel = devnet ? "Solana devnet" : "In development";
   const footerRightLabel =
     title.toLowerCase() === OG_DEFAULT_TITLE.toLowerCase()
       ? "ENTROS PROTOCOL"
-      : "PRIVATE HUMAN VERIFICATION";
+      : devnet
+        ? "Entros Protocol"
+        : CATEGORY_LINE.slice(0, -1);
 
   return (
     <div
@@ -189,7 +213,7 @@ export function renderOgCardElement(input: OgCardContent) {
                 color: "rgba(232, 230, 224, 0.72)",
               }}
             >
-              SOLANA DEVNET
+              {statusLabel}
             </span>
           </div>
 

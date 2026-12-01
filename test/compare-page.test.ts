@@ -4,6 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import ComparePage from "@/app/compare/page";
+import ArchivedComparison from "@/app/research/devnet-comparison/page";
 import sitemap from "@/app/sitemap";
 import { GET as llmsTxt } from "@/app/llms.txt/route";
 import {
@@ -41,7 +42,7 @@ describe("modality comparison page", () => {
     );
     const brief = await (await llmsTxt()).text();
     expect(brief).toContain("](https://entros.io/compare)");
-    expect(SOLUTIONS).toContain('href="/compare"');
+    expect(SOLUTIONS).toContain('href: "/compare"');
     expect(DOCS_INDEX).toContain("](/compare)");
     expect(FOOTER).toContain('href="/compare"');
   });
@@ -58,6 +59,14 @@ describe("modality comparison page", () => {
       ...VENDOR_SCOPE_ROWS.map((v) => v.id),
       ...COMPARISON_EXPLAINERS.map((e) => e.id),
     ];
+
+    const active = renderToStaticMarkup(createElement(ComparePage));
+    const archived = renderToStaticMarkup(createElement(ArchivedComparison));
+    expect(active).toContain('href="/research/devnet-comparison"');
+    for (const id of ids) {
+      expect(archived).toContain(`id="${id}"`);
+      expect(active).not.toContain(`id="${id}"`);
+    }
 
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).toEqual(
@@ -130,7 +139,8 @@ describe("modality comparison page", () => {
 
   it("omits country-specific regulatory callouts and legal frameworks from /compare", () => {
     const rendered = renderToStaticMarkup(createElement(ComparePage));
-    const combined = `${PAGE}\n${DATA}\n${rendered}`.toLowerCase();
+    const archived = renderToStaticMarkup(createElement(ArchivedComparison));
+    const combined = `${PAGE}\n${DATA}\n${rendered}\n${archived}`.toLowerCase();
 
     for (const forbidden of [
       "spain",

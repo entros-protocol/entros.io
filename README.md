@@ -2,11 +2,11 @@
 
 <img src="public/logos/wordmark.svg" alt="Entros" height="72" />
 
-**Entros: The Live Human-Presence and Consent Firewall for Voice-AI and Autonomous Agents.**
+**Voice and consent firewall for AI agents**
 
-Real-time zero-retention voice liveness bound to single-use cryptographic action permits and zero-ID Passkey step-up.
+Entros is building real-time voice liveness and passkey approval for sensitive agent actions.
 
-[Home](https://entros.io) · [Technology](https://entros.io/technology) · [Docs](https://entros.io/docs) · [Security](https://entros.io/security) · [Paper](https://entros.io/paper)
+[Home](https://entros.io) · [Live voice checks](https://entros.io/firewall) · [Action approvals](https://entros.io/agent-auth) · [Docs](https://entros.io/docs) · [Security](https://entros.io/security) · [Paper](https://entros.io/paper)
 
 </div>
 
@@ -16,7 +16,7 @@ Real-time zero-retention voice liveness bound to single-use cryptographic action
 
 This repository hosts the `entros.io` web application, documentation, research paper, and secondary browser demo routes.
 
-Entros verifies live human presence and cryptographic consent when a Voice-AI agent or autonomous MCP agent calls a privileged tool. The firewall operates without government IDs, face databases, iris scans, or persistent voiceprint vaults.
+The local developer preview uses a passkey to approve a sample action and verifies its signed decision receipt. The local audio examples use the development voice scorer. Blind voice evaluation and production rollout are pending.
 
 Entros separates active infrastructure from maintenance surfaces:
 
@@ -36,7 +36,7 @@ Entros separates active infrastructure from maintenance surfaces:
 
 Public aggregate test results cover campaigns T1 through T4b on the browser pipeline. T1 through T3 recorded 0% pass across 16,000+ naive procedural attempts. T4a and T4b tested pre-recorded voice and frozen-scope synthesis on the legacy paired flow. On held-out unseen neural TTS benchmarks, the pinned `v2 AASIST-L` model claims no general synthesis rejection. T5 stays open, and `8 kHz` telephony and live voice-conversion rates stay unmeasured until preregistered blind-bank evaluations finish.
 
-The public [security page](https://entros.io/security) and [`AUDIT.md`](./AUDIT.md) publish curated posture summaries.
+The [security overview](https://entros.io/security) describes the firewall design. The [historical test results](https://entros.io/research/devnet-security) and [`AUDIT.md`](./AUDIT.md) cover the earlier browser system.
 
 ## Repositories
 
@@ -87,7 +87,7 @@ The secondary browser popup (`@entros/verify`), `@entros/pulse-sdk`, and Solana 
 
 ## Commercial Billing and `$ENTROS` Boundary
 
-Entros operates on standard B2B API and enterprise billing for the Voice and Consent Firewall, with no mandatory wallets or token requirements.
+Entros plans standard business API and enterprise billing for the firewall. The planned integration has no wallet or token requirement.
 
 `$ENTROS` is a standard SPL mint launched on a public launchpad, with mint and freeze authority revoked. It has zero coupling to Entros verification products, API billing, or engineering roadmaps. See [`entros.io/token`](https://entros.io/token) for the factual on-chain lockup record.
 

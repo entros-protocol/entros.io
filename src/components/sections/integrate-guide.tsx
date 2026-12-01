@@ -51,17 +51,17 @@ export function IntegrateGuide() {
   return (
     <>
       {/* Tier 1 — Drop-in component. Lead with the truly five-line path. */}
-      <section className="border-t border-border">
+      <section>
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="max-w-3xl font-display text-3xl font-normal tracking-tight text-foreground md:text-5xl md:leading-[1.05]">
             Five lines<span className="text-cyan">.</span> One component<span className="text-cyan">.</span>
           </h2>
 
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-foreground/70 md:text-lg">
+          <p className="mt-6 max-w-[50ch] text-base leading-relaxed text-foreground/70 md:text-lg">
             {verifyComponentSnippet.description}
           </p>
 
-          <div className="mt-12 grid grid-cols-1 gap-px border-y border-border bg-border lg:grid-cols-5">
+          <div className="mt-12 grid grid-cols-1 gap-px bg-border lg:grid-cols-5">
             <div className="flex flex-col bg-background p-8 md:p-10 lg:col-span-2">
               <div className="flex items-center gap-3">
                 <StepNumber n="01" />
@@ -75,7 +75,7 @@ export function IntegrateGuide() {
                 {verifyComponentSnippet.title}
               </h3>
 
-              <p className="mt-4 text-sm leading-relaxed text-foreground/65">
+              <p className="mt-4 max-w-[50ch] text-sm leading-relaxed text-foreground/65">
                 The popup hosts the wallet connection, three paired
                 rounds (one word and one short path per round), the
                 proof, and the chain submit. Your app stays
@@ -96,27 +96,27 @@ export function IntegrateGuide() {
       </section>
 
       {/* Tier 2 — Programmatic SDK. For apps that want to own the UX. */}
-      <section className="border-t border-border">
+      <section>
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="max-w-3xl font-display text-3xl font-normal tracking-tight text-foreground md:text-5xl md:leading-[1.05]">
             Custom UX<span className="text-cyan">.</span> Full control<span className="text-cyan">.</span>
           </h2>
 
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-foreground/70 md:text-lg">
+          <p className="mt-6 max-w-[50ch] text-base leading-relaxed text-foreground/70 md:text-lg">
             Own the capture canvas, inline rather than popup. Each
             verification produces a Groth16 proof, an on-chain Anchor, a
             Trust Score that builds across re-verifications, and a
             best-effort SAS attestation.
           </p>
 
-          <div className="mt-16 border-y border-border">
+          <div className="mt-16">
             {integrationSnippets.map((snippet) => (
               <div key={snippet.mode} className="flex flex-col bg-background p-8 md:p-10">
                 <h3 className="font-display text-xl font-medium tracking-tight text-foreground md:text-2xl">
                   {snippet.title}
                 </h3>
 
-                <p className="mt-4 max-w-3xl text-sm leading-relaxed text-foreground/65">
+                <p className="mt-4 max-w-[50ch] text-sm leading-relaxed text-foreground/65">
                   {snippet.description}
                 </p>
 
@@ -134,7 +134,7 @@ export function IntegrateGuide() {
       </section>
 
       {/* Try it live—playground */}
-      <section className="border-t border-border">
+      <section>
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="max-w-3xl font-display text-3xl font-normal tracking-tight text-foreground md:text-5xl md:leading-[1.05]">
             Query on-chain state<span className="text-cyan">.</span>
@@ -153,18 +153,18 @@ export function IntegrateGuide() {
       </section>
 
       {/* Tier 3 — Read-only patterns. No verification flow in your app. */}
-      <section className="border-t border-border">
+      <section>
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="max-w-3xl font-display text-3xl font-normal tracking-tight text-foreground md:text-5xl md:leading-[1.05]">
             Read<span className="text-cyan">.</span> Gate<span className="text-cyan">.</span> Display<span className="text-cyan">.</span>
           </h2>
 
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-foreground/70 md:text-lg">
+          <p className="mt-6 max-w-[50ch] text-base leading-relaxed text-foreground/70 md:text-lg">
             Reads are free via <code className="font-mono text-cyan">verifyEntrosAttestation()</code>.
             For a high-value action, pair the read with a verification.
           </p>
 
-          <div className="mt-16 grid grid-cols-1 gap-px border-y border-border bg-border lg:grid-cols-2">
+          <div className="mt-16 grid grid-cols-1 gap-px bg-border lg:grid-cols-2">
             {useCaseSnippets.map((snippet, idx) => (
               <div
                 key={snippet.title}
@@ -181,7 +181,7 @@ export function IntegrateGuide() {
                   {snippet.title}
                 </h3>
 
-                <p className="mt-4 text-sm leading-relaxed text-foreground/65">
+                <p className="mt-4 max-w-[50ch] text-sm leading-relaxed text-foreground/65">
                   {snippet.description}
                 </p>
 
@@ -195,19 +195,19 @@ export function IntegrateGuide() {
       </section>
 
       {/* Live demos for the Tier 3 display primitives. */}
-      <section className="border-t border-border">
+      <section>
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="max-w-3xl font-display text-3xl font-normal tracking-tight text-foreground md:text-5xl md:leading-[1.05]">
             Display primitives<span className="text-cyan">.</span> Live previews<span className="text-cyan">.</span>
           </h2>
 
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-foreground/70 md:text-lg">
+          <p className="mt-6 max-w-[50ch] text-base leading-relaxed text-foreground/70 md:text-lg">
             Copy the source into your Tailwind project. No custom UI
             dependencies, no Entros backend; each component reads Solana
             through your wallet connection.
           </p>
 
-          <div className="mt-16 grid grid-cols-1 gap-px border-y border-border bg-border md:grid-cols-2">
+          <div className="mt-16 grid grid-cols-1 gap-px bg-border md:grid-cols-2">
             <div className="flex flex-col bg-background p-8 md:p-10">
               <div className="flex items-center gap-3">
                 <BadgeGlyph className="h-9 w-9 text-foreground/80" />
@@ -218,7 +218,7 @@ export function IntegrateGuide() {
                 &lt;EntrosBadge /&gt;
               </h3>
 
-              <p className="mt-4 text-sm leading-relaxed text-foreground/65">
+              <p className="mt-4 max-w-[50ch] text-sm leading-relaxed text-foreground/65">
                 Pill that displays any wallet's Trust Score, in
                 profiles, comments, or leaderboards.
               </p>
@@ -242,7 +242,7 @@ export function IntegrateGuide() {
                 &lt;EntrosGate minTrustScore=&#123;N&#125;&gt;
               </h3>
 
-              <p className="mt-4 text-sm leading-relaxed text-foreground/65">
+              <p className="mt-4 max-w-[50ch] text-sm leading-relaxed text-foreground/65">
                 Route guard. Wrap any content, set a Trust Score floor
                 and recency window. Handles wallet connection,
                 Anchor lookup, and verification prompts.
@@ -261,13 +261,13 @@ export function IntegrateGuide() {
       </section>
 
       {/* Pulse SDK configuration—hairline table. */}
-      <section className="border-t border-border">
+      <section>
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="max-w-3xl font-display text-3xl font-normal tracking-tight text-foreground md:text-5xl md:leading-[1.05]">
             Seven options<span className="text-cyan">.</span> Sensible defaults<span className="text-cyan">.</span>
           </h2>
 
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-foreground/70 md:text-lg">
+          <p className="mt-6 max-w-[50ch] text-base leading-relaxed text-foreground/70 md:text-lg">
             Tier 2 only. The drop-in <code className="font-mono text-cyan">{`<EntrosVerify />`}</code> component takes fewer props: integrator key, cluster, optional Trust Score floor.
           </p>
 
@@ -306,7 +306,7 @@ export function IntegrateGuide() {
       </section>
 
       {/* Pricing—single panel */}
-      <section className="border-t border-border">
+      <section>
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
@@ -338,19 +338,19 @@ export function IntegrateGuide() {
       </section>
 
       {/* Abuse Prevention—4 mechanism cards in 2-col hairline grid */}
-      <section className="border-t border-border">
+      <section>
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="max-w-3xl font-display text-3xl font-normal tracking-tight text-foreground md:text-5xl md:leading-[1.05]">
             Built-in bot resistance<span className="text-cyan">.</span>
           </h2>
 
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-foreground/70 md:text-lg">
+          <p className="mt-6 max-w-[50ch] text-base leading-relaxed text-foreground/70 md:text-lg">
             The validation service evaluates submitted evidence before it reaches the
             chain. Detection decides whether a capture passes. You set trust
             requirements through four mechanisms.
           </p>
 
-          <div className="mt-16 grid grid-cols-1 gap-px border-y border-border bg-border md:grid-cols-2">
+          <div className="mt-16 grid grid-cols-1 gap-px bg-border md:grid-cols-2">
             {ABUSE_MECHANISMS.map((m) => (
               <div key={m.number} className="flex flex-col bg-background p-8 md:p-10">
                 <div className="flex items-center gap-3">
@@ -362,7 +362,7 @@ export function IntegrateGuide() {
                   {m.title}
                 </h3>
 
-                <p className="mt-4 text-sm leading-relaxed text-foreground/65">
+                <p className="mt-4 max-w-[50ch] text-sm leading-relaxed text-foreground/65">
                   {m.description}
                 </p>
               </div>

@@ -24,6 +24,9 @@ describe("sitemap", () => {
     expect(urls).toContain("https://entros.io/docs");
     expect(urls).toContain("https://entros.io/docs/concepts/trust-score");
     expect(urls).toContain("https://entros.io/technology");
+    expect(urls).toContain("https://entros.io/firewall");
+    expect(urls).toContain("https://entros.io/agent-auth");
+    expect(urls).toContain("https://entros.io/vpc-sidecar");
     expect(urls).toContain("https://entros.io/compare");
   });
 
@@ -73,23 +76,24 @@ describe("llms.txt", () => {
     expect(response.headers.get("content-type")).toContain("text/plain");
   });
 
-  it("states devnet and the open audit before anything else", async () => {
+  it("leads with the preview and keeps the Solana deployment gates", async () => {
     const body = await brief();
-    const statusIndex = body.indexOf("## Status");
-    const pagesIndex = body.indexOf("## Key pages");
+    const statusIndex = body.indexOf("## Developer preview");
+    const archiveIndex = body.indexOf("## Solana devnet archive");
 
+    expect(archiveIndex).toBeGreaterThan(statusIndex);
     expect(statusIndex).toBeGreaterThan(-1);
-    expect(statusIndex).toBeLessThan(pagesIndex);
-    expect(body).toContain("No Entros program runs on Solana mainnet");
+    expect(body).toContain("Blind voice evaluation is pending");
+    expect(body).toMatch(/No Entros program runs on Solana\s+mainnet/);
     expect(body).toContain("external security audit");
   });
 
   it("carries the limits that qualify every other line", async () => {
     const body = await brief();
 
-    expect(body).toContain("Population uniqueness is unmeasured");
+    expect(body).toMatch(/Population uniqueness is\s+unmeasured/);
     expect(body).toContain("no trusted sensor provenance");
-    expect(body).toContain("no coupling to live verification");
+    expect(body).toContain("The token is separate from the security products and API billing.");
   });
 
   it("makes docs links absolute so a quoted line stays openable", async () => {

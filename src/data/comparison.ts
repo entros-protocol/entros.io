@@ -161,7 +161,7 @@ export const VENDOR_SCOPE_ROWS: VendorScopeRow[] = [
       "Solana devnet only (no mainnet programs, trusted-setup ceremony and external audit open). Browser evidence carries browser_unattested assurance without trusted sensor provenance. Population uniqueness is unmeasured with no published EER.",
     sources: [
       { label: "Policy v1 docs", href: "/docs/integrate/verification-flow" },
-      { label: "Privacy notice", href: "/privacy" },
+      { label: "Privacy notice", href: "/privacy/solana-devnet" },
       { label: "Security program", href: "/security" },
     ],
     highlight: true,
@@ -334,7 +334,7 @@ export const COMPARISON_EXPLAINERS: ComparisonExplainer[] = [
     ],
     link: {
       label: "Read the Privacy notice",
-      href: "/privacy",
+      href: "/privacy/solana-devnet",
     },
   },
 ];

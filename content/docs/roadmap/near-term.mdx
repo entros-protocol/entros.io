@@ -7,7 +7,7 @@ Near-term engineering focuses on the live human-presence and consent firewall fo
 
 ## Blind voice anti-spoofing and codecs
 
-Production validation enforces the pinned `v2 AASIST-L` model (`131.0 ms` p95 latency, `495.5 MB` RSS, `61.84%` catch rate on unseen neural TTS). Active ML work trains and evaluates a distilled successor under preregistered blind holdout gates.
+The earlier browser validator enforces its pinned `v2 AASIST-L` model. A successor model and supported call formats require blind evaluation before rollout.
 
 Evaluation covers `webrtc_16k` and `telephony_8k` codec profiles, unseen neural TTS generators, live voice conversion, and partial splices. Raw un-denoised audio enters the detector without upstream neural denoisers.
 
@@ -39,4 +39,4 @@ Pre-mainnet Solana milestones stay paused pending paying customer demand for opt
 ## Where to look next
 
 - [Medium-term](/docs/roadmap/medium-term): telephony contact-center expansion and compliance receipts
-- [How to influence](/docs/roadmap/how-to-influence): the RFC process
+- [Give feedback](/docs/roadmap/how-to-influence): tell us which workflow you need to protect

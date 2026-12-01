@@ -3,9 +3,11 @@
   "pages": [
     "index",
     "quickstart",
+    "roadmap",
+    "---Solana devnet---",
+    "solana-devnet",
     "concepts",
     "integrate",
-    "reference",
-    "roadmap"
+    "reference"
   ]
 }

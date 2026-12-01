@@ -41,7 +41,7 @@ export const DEFAULT_DATA_EGRESS_DATA: DataEgressData = {
         "Client signals, capture timing, wallet address, session digest, commitment, and wallet-signed authorization",
       ],
       boundaryNote:
-        "Entros is not RAM-only. Keyed session hashes, abuse windows, and redacted service logs can persist per entros.io/privacy.",
+        "Entros is not RAM-only. Keyed session hashes, abuse windows, and redacted service logs can persist per entros.io/privacy/solana-devnet.",
     },
     {
       id: "solana-devnet",
@@ -59,7 +59,7 @@ export const DEFAULT_DATA_EGRESS_DATA: DataEgressData = {
   ],
   provenance: {
     subject: "Three-zone device data-egress and retention boundary",
-    sourceRecord: "pulse-sdk/src/paired/client.ts buildFinalizeBody and entros.io/privacy",
+    sourceRecord: "pulse-sdk/src/paired/client.ts buildFinalizeBody and entros.io/privacy/solana-devnet",
     captureVersion: "paired-v2 / projection-1 / 308-feature vector",
     cluster: "Solana devnet",
     sampleDenominator: "Live request inventory (308 features: 170 audio, 81 motion, 57 touch)",

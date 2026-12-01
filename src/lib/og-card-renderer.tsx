@@ -39,11 +39,16 @@ export function renderOgCardElement(input: OgCardContent) {
   const { title, description, path } = normalizeOgCardContent(input);
   const pathLabel = formatOgPathLabel(path);
   const devnet = isDevnetCard(path);
-  const statusLabel = devnet ? "Solana devnet" : "In development";
+  const isPublicRecord = path === "/token";
+  const statusLabel = isPublicRecord
+    ? "Solana mint"
+    : devnet
+      ? "Solana devnet"
+      : "In development";
   const footerRightLabel =
     title.toLowerCase() === OG_DEFAULT_TITLE.toLowerCase()
       ? "ENTROS PROTOCOL"
-      : devnet
+      : devnet || isPublicRecord
         ? "Entros Protocol"
         : CATEGORY_LINE.slice(0, -1);
 

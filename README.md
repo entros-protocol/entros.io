@@ -89,7 +89,7 @@ The secondary browser popup (`@entros/verify`), `@entros/pulse-sdk`, and Solana 
 
 Entros plans standard business API and enterprise billing for the firewall. The planned integration has no wallet or token requirement.
 
-`$ENTROS` is a standard SPL mint launched on a public launchpad, with mint and freeze authority revoked. It has zero coupling to Entros verification products, API billing, or engineering roadmaps. See [`entros.io/token`](https://entros.io/token) for the factual on-chain lockup record.
+`$ENTROS` is a standard SPL mint launched on a public launchpad, with mint and freeze authority revoked. It has zero coupling to Entros verification products, API billing, or engineering roadmaps. See [`entros.io/token`](https://entros.io/token) for the mint address and on-chain parameters.
 
 ## Local Development
 

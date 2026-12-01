@@ -195,7 +195,7 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
-describe("Brand mark alignment across popup and OG surfaces", () => {
+describe("brand mark alignment across popup and token surfaces", () => {
   it("renders EntrosMark without the legacy cyan dot in PopupShell and preserves the footer", async () => {
     await act(async () => {
       root.render(
@@ -212,7 +212,6 @@ describe("Brand mark alignment across popup and OG surfaces", () => {
     expect(container.textContent).toContain("Entros");
     expect(container.textContent).toContain("powered by entros.io");
   });
-
 
   it("uses the EntrosMark SVG instead of a trailing dot in the anchor OG image route", () => {
     const src = readFileSync(

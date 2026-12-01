@@ -180,7 +180,7 @@ Semantic colour tokens map to CSS custom properties in `src/app/globals.css`. Co
 
 - **Tone:** Empirical, direct, restrained.
 - **Punctuation and grammar:** Active voice, sentence case, zero em dashes, zero promotional adjectives, and zero AI filler vocabulary.
-- **Canonical naming:** Use one name per concept across every page (`Voice Liveness Verdict`, `AgentPermit`, `Adversarial Blind Bank`, `Entros Anchor`, `Token Record`, `Paired Liveness Lab`).
+- **Canonical naming:** Use one name per concept across every page (`Voice Liveness Verdict`, `AgentPermit`, `Adversarial Blind Bank`, `Entros Anchor`, `$ENTROS token`, `Paired Liveness Lab`).
 - **Tense discipline:** State present tense strictly for live, verified capabilities and on-chain facts. Frame unshipped models, hosted APIs, VPC sidecars, and scheduled transactions in future or in-progress tense.
 
 ## Components

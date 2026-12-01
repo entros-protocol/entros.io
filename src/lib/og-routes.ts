@@ -60,6 +60,11 @@ export const STATIC_OG_ROUTES: Readonly<Record<string, StaticOgRouteEntry>> = {
     description:
       "Entros Protocol: Proof-of-Personhood through Temporal Biometric Consistency. Threat model, ZK circuit, on-chain anchoring, and security analysis.",
   },
+  "/token": {
+    title: "Token",
+    description:
+      "The $ENTROS mint on Solana and the Entros product roadmap.",
+  },
   "/lab/paired-liveness": {
     title: "Paired Liveness Lab",
     description:

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -28,11 +28,13 @@ vi.mock("@/components/providers/pulse-provider", () => {
 
 import Roadmap, { metadata as roadmapMetadata } from "@/app/roadmap/page";
 import sitemap from "@/app/sitemap";
+import Token, { metadata as tokenMetadata } from "@/app/token/page";
 import { Footer } from "@/components/layout/footer";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Navbar } from "@/components/layout/navbar";
 import { STATIC_OG_ROUTES } from "@/lib/og-routes";
 
+const TOKEN_PAGE_PATH = resolve(__dirname, "../src/app/token/page.tsx");
 const ROADMAP_DOCS = [
   "current.mdx",
   "near-term.mdx",
@@ -56,7 +58,7 @@ function parseHtml(html: string): HTMLDivElement {
   return host;
 }
 
-describe("Navigation and /roadmap alignment", () => {
+describe("/token factual record, navigation cleanup, and /roadmap alignment", () => {
   let mountNode: HTMLDivElement;
   let root: Root;
 
@@ -72,11 +74,21 @@ describe("Navigation and /roadmap alignment", () => {
     mountNode.remove();
   });
 
-  it("lists /roadmap and /lab/paired-liveness in sitemap and aligns OG catalog metadata", () => {
+  it("lists /token, /roadmap, and /lab/paired-liveness in sitemap and aligns OG catalog metadata", () => {
     const urls = sitemap().map((entry) => entry.url);
+    expect(urls).toContain("https://entros.io/token");
     expect(urls).toContain("https://entros.io/roadmap");
     expect(urls).toContain("https://entros.io/lab/paired-liveness");
 
+    expect(tokenMetadata.title).toBe("Token");
+    expect(tokenMetadata.description).toBe(
+      "The $ENTROS mint on Solana and the Entros product roadmap.",
+    );
+    expect(STATIC_OG_ROUTES["/token"]).toEqual({
+      title: "Token",
+      description:
+        "The $ENTROS mint on Solana and the Entros product roadmap.",
+    });
 
     expect(roadmapMetadata.title).toBe("Roadmap");
     expect(roadmapMetadata.description).toBe(
@@ -89,8 +101,67 @@ describe("Navigation and /roadmap alignment", () => {
     });
   });
 
+  it("keeps /token outside the (app) route group and executes with zero wallet-adapter runtime imports", () => {
+    expect(existsSync(TOKEN_PAGE_PATH)).toBe(true);
+    expect(TOKEN_PAGE_PATH).not.toContain("/(app)/");
 
+    const html = renderToStaticMarkup(createElement(Token));
+    expect(parseHtml(html).querySelector("h1")?.textContent).toBe("$ENTROS token");
+  });
 
+  it("renders the mint and product roadmap without the retired introduction or lock section", () => {
+    const html = renderToStaticMarkup(createElement(Token));
+    const page = parseHtml(html);
+    const text = visibleText(html);
+
+    expect(page.querySelector("h1")?.textContent).toBe("$ENTROS token");
+    expect(text).not.toContain("Entros began with human verification on Solana.");
+    expect(text).not.toContain("Streamflow locks");
+    expect(text).not.toContain("View withdrawal");
+    expect(page.querySelector("code")?.textContent).toBe(
+      "fc7hPCHtpNezg7cAp6UoUksHU6Sy98hEGswf8SSEASY",
+    );
+    expect(page.querySelector('button[aria-label="Copy mint address"]')).not.toBeNull();
+    expect(page.querySelector('a[href="https://solscan.io/token/fc7hPCHtpNezg7cAp6UoUksHU6Sy98hEGswf8SSEASY"]')).not.toBeNull();
+    expect(text).not.toContain("Founder sales to date");
+    expect(text).not.toContain("On-chain parameters");
+    expect(text).not.toMatch(/decoupl|founder bought tokens/i);
+    expect(text).toContain("Mint and freeze authorities Revoked");
+    const roadmap = page.querySelector('section[aria-labelledby="token-product-roadmap"]');
+    expect(roadmap?.querySelector('a[href="/roadmap"]')).not.toBeNull();
+    expect([...roadmap?.querySelectorAll("dt") ?? []].map((stage) => stage.textContent)).toEqual([
+      "Developer preview", "In development", "Planned",
+    ]);
+    expect(html).not.toContain('href="/verify"');
+  });
+
+  it("renders zero SEC-risky copy, dead launchpad links, placeholders, or em dashes on /token", () => {
+    const html = renderToStaticMarkup(createElement(Token));
+    const combined = `${html}\n${visibleText(html)}`;
+    const lower = combined.toLowerCase();
+
+    expect(combined).not.toContain("\u2014");
+
+    for (const forbidden of [
+      "flywheel",
+      "revenue distribution",
+      "value from utility",
+      "buyback",
+      "fee share",
+      "kickstart.easya.io",
+      "[new_lock_url]",
+      "[new_streamflow_id]",
+      "[exact_relocked_net]",
+      "[new_unlock_date]",
+      "re-locked 100%",
+      "the economic layer of verified humanity",
+      "built to secure human verification",
+      "utility expands with decentralization",
+      "slashing and incentive design",
+    ]) {
+      expect(lower).not.toContain(forbidden);
+    }
+  });
 
   it("keeps the footer focused on the firewall and developer docs", () => {
     const footerHtml = renderToStaticMarkup(createElement(Footer));

@@ -56,7 +56,7 @@ Browser evidence carries no trusted sensor provenance. Population uniqueness is
 unmeasured. The token is separate from the security products and API billing.
 Existing npm releases and devnet integrations are documented in the [devnet archive](${SITE_URL}/docs/solana-devnet).
 Read the [browser verification privacy notice](${SITE_URL}/privacy/solana-devnet).
-See the [2026 research paper](${SITE_URL}/paper) and the [token record](${SITE_URL}/token).
+See the [2026 research paper](${SITE_URL}/paper) and the [token page](${SITE_URL}/token).
 
 ## Documentation
 `;

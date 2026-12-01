@@ -1,3 +1,4 @@
+import { product } from "@/data/product";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { isValidElement, type ReactNode } from "react";
@@ -63,7 +64,7 @@ describe("pure OG card renderer and input normalization", () => {
     const normalized = normalizeOgCardContent({
       title: "  Compare\n\tModalities  ",
       description:
-        "Private human verification. Compare anatomical, credential, KYC, and behavioral human verification.",
+        "Voice and consent firewall for AI agents. Compare anatomical, credential, KYC, and behavioral human verification.",
       path: "/compare/",
     });
 
@@ -77,8 +78,8 @@ describe("pure OG card renderer and input normalization", () => {
     const compareCardText = textOf(renderOgCardElement(normalized));
     expect(compareCardText).toContain("Compare Modalities");
     expect(compareCardText).toContain("entros.io/compare");
-    expect(compareCardText).toContain("PRIVATE HUMAN VERIFICATION");
-    expect(compareCardText).not.toContain("Private human verification.");
+    expect(compareCardText).toContain("Voice and consent firewall for AI agents");
+    expect(compareCardText).not.toContain("Voice and consent firewall for AI agents.");
 
     const homeCardText = textOf(
       renderOgCardElement({
@@ -89,7 +90,7 @@ describe("pure OG card renderer and input normalization", () => {
     );
     expect(homeCardText).toContain(OG_DEFAULT_TITLE);
     expect(homeCardText).toContain("ENTROS PROTOCOL");
-    expect(homeCardText).not.toContain("PRIVATE HUMAN VERIFICATION");
+    expect(homeCardText).toContain("In development");
 
     expect(sanitizeOgPath("/../etc/passwd")).toBeNull();
     expect(sanitizeOgPath("https://evil.example/phish")).toBeNull();
@@ -98,7 +99,7 @@ describe("pure OG card renderer and input normalization", () => {
 
   it("never truncates any static site route or docs page OG description", () => {
     const appDir = path.resolve(__dirname, "../src/app");
-    const pageFiles = walkFiles(appDir, "page.tsx");
+    const pageFiles = [...walkFiles(appDir, "page.tsx"), ...walkFiles(appDir, "layout.tsx")];
     const seenPaths = new Set<string>();
 
     for (const file of pageFiles) {
@@ -128,15 +129,22 @@ describe("pure OG card renderer and input normalization", () => {
       );
     }
 
+    for (const { path, label, description } of product) {
+      expect(STATIC_OG_ROUTES[path]).toEqual({ title: label, description });
+      expect(normalizeOgCardContent({ title: label, description, path }).description)
+        .not.toMatch(/\.\.\.$/);
+      seenPaths.add(path);
+    }
+
     expect(seenPaths.size).toBe(Object.keys(STATIC_OG_ROUTES).length);
 
-    // Explicitly verify /technology retains its full privacy disclosure intact.
+    // Preserve the new architecture description on a shared link.
     const tech = normalizeOgCardContent({
       ...STATIC_OG_ROUTES["/technology"]!,
       path: "/technology",
     });
     expect(tech.description).toContain(
-      "phrase audio leaves for transcription, never stored.",
+      "Follow a sensitive agent request",
     );
 
     // Verify every real docs MDX description fits without ellipsis truncation.

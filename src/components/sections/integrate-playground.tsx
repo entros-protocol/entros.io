@@ -266,7 +266,7 @@ export function IntegratePlayground() {
             setWallet(DEMO_WALLET);
             checkWallet(DEMO_WALLET);
           }}
-          className="font-mono text-cyan transition-colors hover:text-foreground"
+          className="font-mono text-cyan transition-colors hover:text-foreground forced-colors:border forced-colors:border-[ButtonText]"
         >
           2jowce…SNQw
         </button>

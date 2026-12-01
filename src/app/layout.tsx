@@ -14,6 +14,7 @@ import {
 import {
   BRAND_COLOR_DARK,
   BRAND_COLOR_LIGHT,
+  SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
   TWITTER_HANDLE,
@@ -50,10 +51,6 @@ const wordmark = JetBrains_Mono({
 });
 
 const ROOT_TITLE = `${OG_DEFAULT_TITLE} | ${SITE_NAME}`;
-const ROOT_DESCRIPTION =
-  "Private human verification. Verify your wallet in three short rounds. Raw motion and touch stay on your device.";
-const SOCIAL_DESCRIPTION =
-  "Private human verification. Three short rounds put an Entros Anchor on your wallet, and any Solana app can read it for free.";
 const ROOT_OG_IMAGE_URL = buildOgImageUrl("/");
 
 export const metadata: Metadata = {
@@ -62,7 +59,7 @@ export const metadata: Metadata = {
     default: ROOT_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
-  description: ROOT_DESCRIPTION,
+  description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   manifest: "/manifest.webmanifest",
   alternates: {
@@ -85,7 +82,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: ROOT_TITLE,
-    description: SOCIAL_DESCRIPTION,
+    description: SITE_DESCRIPTION,
     url: "/",
     siteName: SITE_NAME,
     type: "website",
@@ -101,7 +98,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: ROOT_TITLE,
-    description: SOCIAL_DESCRIPTION,
+    description: SITE_DESCRIPTION,
     site: TWITTER_HANDLE,
     creator: TWITTER_HANDLE,
     images: [ROOT_OG_IMAGE_URL],

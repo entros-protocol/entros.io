@@ -9,9 +9,9 @@ export const OG_CARD_CACHE_CONTROL =
 // short cache lifetime matching /api/og/anchor.
 export const OG_NEUTRAL_CACHE_CONTROL = "public, max-age=300, s-maxage=300";
 
-export const OG_DEFAULT_TITLE = "Private human verification";
+export const OG_DEFAULT_TITLE = "Voice and consent firewall for AI agents";
 export const OG_DEFAULT_DESCRIPTION =
-  "Three short rounds put an Entros Anchor on your wallet, and any Solana app can read it for free.";
+  "Check live calls for synthetic speech and ask people to approve sensitive agent actions.";
 
 export const MAX_TITLE_CHARS = 84;
 export const MAX_DESCRIPTION_CHARS = 220;

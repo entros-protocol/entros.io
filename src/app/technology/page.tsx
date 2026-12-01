@@ -1,96 +1,60 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { AsciiFingerprint } from "@/components/ui/ascii-fingerprint";
-import { VerificationTimelineSection } from "@/components/sections/verification-timeline-section";
-import { ProtocolComponentsSection } from "@/components/sections/protocol-components-section";
-import { PrivacySection } from "@/components/sections/privacy-section";
-import { SecurityModelSection } from "@/components/sections/security-model-section";
-import { VerificationModesSection } from "@/components/sections/verification-modes-section";
-import { ResearchValidationSection } from "@/components/sections/research-validation-section";
 import { pageMetadata } from "@/lib/page-metadata";
-import {
-  buttonArrowClass,
-  primaryButtonClass,
-  secondaryButtonClass,
-} from "@/components/ui/button-styles";
 
 export const metadata = pageMetadata({
-  title: "Technology",
-  description:
-    "Three paired rounds of speech and tracing, client-side proving, and the on-chain Entros Anchor. Raw motion and touch stay on the device; phrase audio leaves for transcription, never stored.",
+  title: "How the firewall works",
+  description: "Follow a sensitive agent request from the live call to an approval and a record your team can check.",
   path: "/technology",
 });
 
+const steps = [
+  {
+    title: "Check the call",
+    detail: "As a customer speaks, the firewall is designed to check the audio for signs of synthetic speech.",
+  },
+  {
+    title: "Show the action",
+    detail: "If the agent needs approval, the app shows the account change and asks the customer to confirm it on their device.",
+  },
+  {
+    title: "Verify and proceed",
+    detail: "The app checks that the approval covers that request. It can carry out the action once and keep a signed record.",
+  },
+];
+
 export default function Technology() {
   return (
-    <>
-      {/* Hero: split layout. Copy and CTAs on the left, fingerprint on
-          the right. */}
-      <section>
-        <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-12 px-6 pt-28 pb-6 md:pt-36 md:pb-12 lg:min-h-[calc(100svh-4rem)] lg:flex-row lg:items-center lg:gap-12 lg:pt-24 lg:pb-24">
-          <div className="relative z-10 flex flex-col lg:w-3/5 lg:max-w-3xl">
-            <h1 className="font-display text-5xl font-normal leading-[1.02] tracking-[-0.02em] text-foreground md:text-6xl lg:text-7xl">
-              Behavioral verification for the agent era
-              <span className="text-cyan">.</span>
-            </h1>
-
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-foreground/70 md:mt-8 md:text-lg">
-              Your device measures voice, touch and motion, then builds a
-              zero-knowledge proof that Solana verifies.
-            </p>
-
-            <div className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-              <Link href="/verify" className={primaryButtonClass}>
-                <span className="[text-box:trim-both_cap_alphabetic]">
-                  Try the Demo
-                </span>
-                <ArrowRight className={buttonArrowClass} aria-hidden="true" />
-              </Link>
-              <Link href="/paper" className={secondaryButtonClass}>
-                <span className="[text-box:trim-both_cap_alphabetic]">
-                  Read the paper
-                </span>
-                <ArrowRight className={buttonArrowClass} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="relative flex flex-1 items-center justify-center lg:h-[580px] lg:w-2/5 xl:h-[640px]">
-            <AsciiFingerprint />
-          </div>
-        </div>
-      </section>
-
-      <VerificationTimelineSection />
-      <ProtocolComponentsSection />
-      <PrivacySection />
-      <SecurityModelSection />
-      <VerificationModesSection />
-      <ResearchValidationSection />
-
-      <section>
-        <div className="mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
-          <h2 className="font-display text-4xl font-normal tracking-tight text-foreground md:text-6xl md:leading-[1.05]">
-            Measured on your device<span className="text-cyan">.</span>
-            <br />
-            A result any app can check<span className="text-cyan">.</span>
-          </h2>
-          <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/verify" className={primaryButtonClass}>
-              <span className="[text-box:trim-both_cap_alphabetic]">
-                Try the Demo
-              </span>
-              <ArrowRight className={buttonArrowClass} aria-hidden="true" />
-            </Link>
-            <Link href="/solutions" className={secondaryButtonClass}>
-              <span className="[text-box:trim-both_cap_alphabetic]">
-                See use cases
-              </span>
-              <ArrowRight className={buttonArrowClass} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-    </>
+    <article>
+      <header className="mx-auto max-w-7xl px-6 pt-32 pb-16 md:pt-40 md:pb-20">
+        <h1 className="max-w-4xl text-balance font-display text-[clamp(2.5rem,6.5vw,4.5rem)] font-normal leading-[1.04] tracking-[-0.02em]">
+          How the firewall fits into your app
+        </h1>
+        <p className="mt-7 max-w-[50ch] text-base leading-relaxed text-muted md:text-lg">
+          Here’s how the planned firewall would handle a customer’s account
+          reset, from the call to the approval.
+        </p>
+      </header>
+      <div className="bg-surface">
+        <ol className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3 md:py-20" aria-label="Account reset approval flow">
+          {steps.map(({ title, detail }) => (
+            <li key={title}>
+              <h2 className="text-balance font-display text-2xl tracking-[-0.02em]">{title}</h2>
+              <p className="mt-3 max-w-[46ch] leading-relaxed text-muted">{detail}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <nav className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-2 px-6 py-10" aria-label="Further reading">
+        <Link href="/security" className="inline-flex min-h-11 items-center gap-2 text-sm text-cyan underline-offset-4 hover:underline">
+          <span className="[text-box:trim-both_cap_alphabetic]">Read about security</span>
+          <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+        <Link href="/research/voice-consent-firewall" className="inline-flex min-h-11 items-center gap-2 text-sm text-cyan underline-offset-4 hover:underline">
+          <span className="[text-box:trim-both_cap_alphabetic]">See the technical evidence</span>
+          <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+      </nav>
+    </article>
   );
 }

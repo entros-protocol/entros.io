@@ -171,7 +171,7 @@ export function PrivacyFooter({
       </ul>
       {showPrivacyLink && (
         <Link
-          href="/privacy"
+          href="/privacy/solana-devnet"
           target="_blank"
           rel="noopener noreferrer"
           className={`inline-flex items-center py-1 text-xs font-medium text-foreground underline decoration-foreground/40 underline-offset-4 transition-colors duration-150 hover:decoration-foreground motion-reduce:transition-none ${verificationFocusRing}`}

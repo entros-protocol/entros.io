@@ -1,7 +1,9 @@
 ---
-title: Approve MCP agent actions
+title: Approve MCP actions with a Solana devnet wallet
 description: Require a single-use owner-signed AgentPermit before an MCP tool server resumes a sensitive devnet action.
 ---
+
+This guide uses the published wallet-signed flow. See the [developer preview setup](/docs/quickstart/local-developer-preview) for passkey approvals.
 
 `@entros/verify/mcp` wraps `@entros/verify/agent-permit`, `@entros/verify/policy`, and `@entros/verify/solana` into a pause-and-approve gate for Model Context Protocol tool servers, OpenAI `mcp_approval_request` workflows, and HumanLayer callbacks.
 

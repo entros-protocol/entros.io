@@ -4,16 +4,14 @@ import { GITHUB_URL, TWITTER_URL } from "@/lib/site";
 import { EntrosMark } from "./entros-mark";
 import { GithubMark } from "./github-mark";
 import { NavThemeSquare } from "./nav-theme-square";
-import { DiscordMark, XMark } from "./social-marks";
-
-const DISCORD_URL = "https://discord.com/invite/RaaXjBPWz7";
+import { XMark } from "./social-marks";
 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <li>
       <Link
         href={href}
-        className="text-sm text-muted transition-colors duration-150 hover:text-foreground motion-reduce:transition-none"
+        className="inline-flex min-h-11 min-w-11 items-center text-sm text-muted transition-colors duration-150 hover:text-foreground motion-reduce:transition-none md:min-h-9"
       >
         {children}
       </Link>
@@ -25,14 +23,13 @@ function FooterColumn({ title, children }: { title: string; children: ReactNode 
   return (
     <div>
       <p className="text-sm font-medium text-foreground">{title}</p>
-      <ul className="mt-4 flex flex-col gap-3">{children}</ul>
+      <ul className="mt-2 flex flex-col">{children}</ul>
     </div>
   );
 }
 
 const SOCIAL = [
   { label: "Entros on X", href: TWITTER_URL, Mark: XMark, size: "h-4 w-4" },
-  { label: "Entros on Discord", href: DISCORD_URL, Mark: DiscordMark, size: "h-[18px] w-[18px]" },
   { label: "Entros on GitHub", href: GITHUB_URL, Mark: GithubMark, size: "h-4 w-4" },
 ];
 
@@ -48,7 +45,7 @@ export function Footer() {
                 fontFamily:
                   "var(--font-wordmark), 'JetBrains Mono', ui-monospace, monospace",
               }}
-              className="inline-flex min-h-11 items-center text-2xl tracking-tight text-foreground"
+              className="inline-flex min-h-11 min-w-11 items-center text-2xl tracking-tight text-foreground"
             >
               {/* The navbar's lockup and type size, at which the mark's
                   grid lands on whole pixels. */}
@@ -57,7 +54,7 @@ export function Footer() {
               <span className="sr-only"> home</span>
             </Link>
             <p className="mt-3 text-sm text-muted">
-              Private human verification
+              Voice and consent firewall for AI agents
             </p>
 
             <ul className="mt-8 flex items-center gap-2">
@@ -88,22 +85,19 @@ export function Footer() {
             className="grid grid-cols-2 gap-8 sm:grid-cols-3 sm:gap-10 lg:col-span-7 lg:col-start-6"
           >
             <FooterColumn title="Product">
-              <FooterLink href="/solutions">Solutions</FooterLink>
-              <FooterLink href="/agents">Agent Permits</FooterLink>
-              <FooterLink href="/technology">Technology</FooterLink>
+              <FooterLink href="/firewall">Live voice checks</FooterLink>
+              <FooterLink href="/agent-auth">Action approvals</FooterLink>
+              <FooterLink href="/vpc-sidecar">Private deployment</FooterLink>
               <FooterLink href="/security">Security</FooterLink>
             </FooterColumn>
-            <FooterColumn title="Build">
+            <FooterColumn title="Developers">
               <FooterLink href="/docs">Docs</FooterLink>
-              <FooterLink href="/integrate">Integrate</FooterLink>
+              <FooterLink href="/research/voice-consent-firewall">Technical evidence</FooterLink>
               <FooterLink href="/compare">Compare</FooterLink>
-              <FooterLink href="/lab/paired-liveness">Paired Liveness Lab</FooterLink>
             </FooterColumn>
             <FooterColumn title="About">
               <FooterLink href="/manifesto">Manifesto</FooterLink>
-              <FooterLink href="/paper">Paper</FooterLink>
               <FooterLink href="/roadmap">Roadmap</FooterLink>
-              <FooterLink href="/token">Token Record</FooterLink>
               <FooterLink href="/press">Press</FooterLink>
               <FooterLink href="/privacy">Privacy</FooterLink>
             </FooterColumn>

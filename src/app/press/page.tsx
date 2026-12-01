@@ -5,22 +5,14 @@ import { pageMetadata } from "@/lib/page-metadata";
 import {
   buttonArrowClass,
   primaryButtonClass,
-  secondaryButtonClass,
 } from "@/components/ui/button-styles";
 
 export const metadata = pageMetadata({
-  title: "Press Kit",
+  title: "Press kit",
   description:
-    "Press kit for Entros Protocol. Logos, descriptions, and public artifacts for journalists, podcasters, and ecosystem partners.",
+    "Company descriptions, brand assets, and product information for the Entros voice and consent firewall.",
   path: "/press",
 });
-
-const stats = [
-  { value: "Local", label: "Raw motion and touch" },
-  { value: "3", label: "Liveness signals" },
-  { value: "On-chain", label: "Free dApp read" },
-  { value: "Solana", label: "Native" },
-];
 
 const assets = [
   {
@@ -39,7 +31,7 @@ const assets = [
   },
   {
     name: "Social card",
-    file: "/logos/og-card.png",
+    file: "/api/og",
     format: "PNG · 1200 × 630",
     note: "Open Graph card for sharing on X, LinkedIn, and link-preview platforms.",
     previewClass: "bg-foreground/[0.04]",
@@ -49,112 +41,52 @@ const assets = [
 const blurbs = [
   {
     length: "Short",
-    chars: "1 line · 101 chars",
-    text: "Private human verification. We designed Entros to verify a live human without storing raw biometrics.",
+    chars: "1 sentence",
+    text: "Entros is building a voice and consent firewall for AI agents.",
   },
   {
     length: "Medium",
-    chars: "2 sentences · 189 chars",
-    text: "Private human verification. Raw motion and full-resolution touch stay on the device, your spoken words are transcribed and never stored, and a zero-knowledge proof puts the result on-chain.",
+    chars: "2 sentences",
+    text: "Entros is building a firewall for companies that use voice and AI agents. It will check live call audio for synthetic speech and help people approve sensitive actions.",
   },
   {
     length: "Long",
-    chars: "3 sentences · 377 chars",
-    text: "Private human verification, designed to prove a live human through voice, motion, and touch. Raw motion and full-resolution touch stay on the device while the verification service checks derived evidence, and Entros never stores the spoken words. Trust Score records verification history, and owner-signed permits link registered AI agents to that wallet, one action at a time.",
+    chars: "3 sentences",
+    text: "Entros is building a firewall for companies that use voice and AI agents. It is designed to check call audio for synthetic speech and let people confirm actions such as account resets or refunds. The product is in development.",
   },
 ];
 
 const artifacts = [
-  {
-    label: "GitHub organization",
-    value: "github.com/entros-protocol",
-    href: "https://github.com/entros-protocol",
-  },
-  {
-    label: "SDK on npm",
-    value: "@entros/pulse-sdk · @entros/verify",
-    href: "https://www.npmjs.com/org/entros",
-  },
-  {
-    label: "Devnet pilot",
-    value: "entros.io/verify",
-    href: "/verify",
-  },
-  {
-    label: "Security program",
-    value: "entros.io/security",
-    href: "/security",
-  },
+  { label: "The firewall", value: "Live voice checks and action approvals", href: "/firewall" },
+  { label: "How it works", value: "An account reset approval", href: "/technology" },
+  { label: "Technical evidence", value: "Verified preview checks and next tests", href: "/research/voice-consent-firewall" },
+  { label: "Developer documentation", value: "Preview setup and technical reference", href: "/docs" },
 ];
 
 export default function Press() {
   return (
     <>
-      {/* Hero — asymmetric: editorial left, stats panel right */}
       <section>
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 pt-32 pb-20 md:pt-40 md:pb-28 lg:grid-cols-9 lg:items-center lg:gap-10">
-          <div className="lg:col-span-5">
-            <h1 className="font-display text-5xl font-normal leading-[1.02] tracking-[-0.02em] text-foreground md:text-6xl lg:text-7xl">
-              Direct answers<span className="text-cyan">.</span>
-              <br />
-              Downloadable assets<span className="text-cyan">.</span>
-            </h1>
-
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-foreground/70 md:mt-8 md:text-lg">
-              Brand marks, ready-to-paste descriptions, and links to the
-              live devnet, the source, and the security program. A writer
-              checks the source in one click.
-            </p>
-
-            <div className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-              <Link href="#assets" className={primaryButtonClass}>
-                <span className="[text-box:trim-both_cap_alphabetic]">
-                  Download assets
-                </span>
-                <ArrowRight className={buttonArrowClass} aria-hidden="true" />
-              </Link>
-              <a
-                href="mailto:contact@entros.io"
-                className={secondaryButtonClass}
-              >
-                <span className="[text-box:trim-both_cap_alphabetic]">
-                  contact@entros.io
-                </span>
-                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-4">
-            <div className="grid grid-cols-2 gap-3">
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="flex flex-col justify-end bg-surface p-7 forced-colors:border forced-colors:border-[CanvasText] md:p-10"
-                >
-                  <div className="font-display text-4xl font-medium tracking-tight text-foreground md:text-5xl lg:text-6xl">
-                    {stat.value}
-                  </div>
-                  <p className="mt-3 text-sm font-medium text-muted">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="mx-auto max-w-7xl px-6 pt-32 pb-16 md:pt-40 md:pb-24">
+          <h1 className="text-balance font-display text-5xl font-normal leading-[1.02] tracking-[-0.02em] text-foreground md:text-6xl lg:text-7xl">
+            Entros press kit
+          </h1>
+          <p className="mt-7 max-w-[50ch] text-base leading-relaxed text-muted md:text-lg">
+            Company descriptions, logos, and material about the voice and
+            consent firewall.
+          </p>
+          <Link href="#assets" className={`mt-8 ${primaryButtonClass}`}>
+            <span className="[text-box:trim-both_cap_alphabetic]">Download brand assets</span>
+            <ArrowRight className={buttonArrowClass} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
       <section className="bg-surface">
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="max-w-2xl font-display text-3xl font-normal tracking-tight text-foreground md:text-5xl md:leading-[1.05]">
-            Pick a length, paste it in<span className="text-cyan">.</span>
+            About Entros
           </h2>
-
-          <p className="mt-6 max-w-[65ch] text-base leading-relaxed text-muted md:text-lg">
-            Each description matches the live devnet pilot. Verify the
-            details on Solana Explorer.
-          </p>
 
           <div className="mt-14 space-y-4">
             {blurbs.map((blurb) => (
@@ -170,7 +102,7 @@ export default function Press() {
                     {blurb.chars}
                   </p>
                 </div>
-                <p className="max-w-[65ch] text-base leading-relaxed text-foreground/80 md:text-lg">
+                <p className="max-w-[48ch] text-base leading-relaxed text-foreground/80 md:text-lg">
                   {blurb.text}
                 </p>
               </div>
@@ -182,7 +114,7 @@ export default function Press() {
       <section id="assets">
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="max-w-2xl font-display text-3xl font-normal tracking-tight text-foreground md:text-5xl md:leading-[1.05]">
-            Logos and marks<span className="text-cyan">.</span>
+            Brand assets
           </h2>
 
           <p className="mt-6 max-w-[65ch] text-base leading-relaxed text-muted md:text-lg">
@@ -237,14 +169,8 @@ export default function Press() {
       <section className="bg-surface">
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <h2 className="max-w-2xl font-display text-3xl font-normal tracking-tight text-foreground md:text-5xl md:leading-[1.05]">
-            Verify the claims directly<span className="text-cyan">.</span>
+            Product and evidence
           </h2>
-
-          <p className="mt-6 max-w-[65ch] text-base leading-relaxed text-muted md:text-lg">
-            Source, packages, the live devnet, and the protocol stats are
-            open. Run the demo, read the code, read the chain without
-            asking for access.
-          </p>
 
           <ul className="mt-14 divide-y divide-border bg-background forced-colors:border forced-colors:border-[CanvasText]">
             {artifacts.map((artifact) => (
@@ -258,19 +184,14 @@ export default function Press() {
                 <p className="font-mono text-sm text-foreground/85 md:text-base">
                   {artifact.value}
                 </p>
-                <a
+                <Link
                   href={artifact.href}
-                  target={artifact.href.startsWith("http") ? "_blank" : undefined}
-                  rel={
-                    artifact.href.startsWith("http")
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
+                  aria-label={`Open ${artifact.label.toLowerCase()}`}
                   className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground underline decoration-cyan/60 underline-offset-4 transition-colors duration-150 hover:decoration-cyan motion-reduce:transition-none"
                 >
                   Open
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </li>
             ))}
           </ul>
@@ -283,7 +204,7 @@ export default function Press() {
             <div className="lg:col-span-5 lg:flex lg:flex-col lg:justify-center">
               <div className="lg:relative">
                 <h2 className="font-display text-3xl font-normal tracking-tight text-foreground md:text-5xl md:leading-[1.05] lg:mt-0">
-                  Reach the team<span className="text-cyan">.</span>
+                  Press contact
                 </h2>
               </div>
             </div>
@@ -332,23 +253,6 @@ export default function Press() {
         </div>
       </section>
 
-      <section>
-        <div className="mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
-          <h2 className="font-display text-4xl font-normal tracking-tight text-foreground md:text-6xl md:leading-[1.05]">
-            Run the demo<span className="text-cyan">.</span>
-            <br />
-            Watch the chain<span className="text-cyan">.</span>
-          </h2>
-          <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/verify" className={primaryButtonClass}>
-              <span className="[text-box:trim-both_cap_alphabetic]">
-                Try the demo
-              </span>
-              <ArrowRight className={buttonArrowClass} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

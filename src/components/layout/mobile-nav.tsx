@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { productNav, resourceNav } from "@/data/navigation";
 import { GithubMark } from "./github-mark";
 
 /**
@@ -10,24 +11,8 @@ import { GithubMark } from "./github-mark";
  * Links sit in two columns per group so the tree fits without scrolling on a phone.
  */
 const sections = [
-  {
-    heading: "Technology",
-    items: [
-      { label: "How It Works", href: "/technology" },
-      { label: "Security Program", href: "/security" },
-      { label: "Roadmap", href: "/roadmap" },
-      { label: "Paper (2026)", href: "/paper" },
-      { label: "Paired Liveness Lab", href: "/lab/paired-liveness" },
-    ],
-  },
-  {
-    heading: "Solutions",
-    items: [
-      { label: "Use Cases", href: "/solutions" },
-      { label: "Agent Permits", href: "/agents" },
-      { label: "Integrate", href: "/integrate" },
-    ],
-  },
+  { heading: "Product", items: productNav },
+  { heading: "Resources", items: [...resourceNav, { label: "Security", href: "/security" }] },
 ];
 
 export function MobileNav() {
@@ -97,7 +82,7 @@ export function MobileNav() {
 
               <div className="flex flex-col gap-2 px-5 pt-2 pb-5 sm:flex-row sm:items-center">
                 <Link
-                  href="/docs/quickstart/mcp-approval"
+                  href="/technology"
                   onClick={close}
                   className="
                     inline-flex min-h-11 w-full items-center justify-center gap-2
@@ -109,7 +94,7 @@ export function MobileNav() {
                   "
                 >
                   <span className="[text-box:trim-both_cap_alphabetic]">
-                    MCP Quickstart
+                    See how it works
                   </span>
                   <ArrowRight
                     className="optical-icon-nudge h-4 w-4 shrink-0"

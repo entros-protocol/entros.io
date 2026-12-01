@@ -22,8 +22,8 @@ export function ProseSection({
         <div
           className={
             size === "lg"
-              ? "mt-6 space-y-5 text-base leading-relaxed text-foreground/75 md:text-lg"
-              : "mt-6 space-y-4 text-base leading-relaxed text-foreground/70"
+              ? "mt-6 max-w-lg space-y-5 text-base leading-relaxed text-foreground/75 md:text-lg"
+              : "mt-6 max-w-lg space-y-4 text-base leading-relaxed text-foreground/70"
           }
         >
           {children}

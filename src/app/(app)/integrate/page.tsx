@@ -9,9 +9,9 @@ import {
 } from "@/components/ui/button-styles";
 
 export const metadata = pageMetadata({
-  title: "Integrate",
+  title: "Integrate Solana devnet verification",
   description:
-    "Drop the EntrosVerify component into any Solana app in five lines, or wire the Pulse SDK for custom UX. On-chain reads are free.",
+    "Use the maintained wallet verification SDK, read a wallet record, or add a devnet badge or gate.",
   path: "/integrate",
 });
 
@@ -22,9 +22,7 @@ export default function Integrate() {
       <section>
         <div className="mx-auto max-w-5xl px-6 pt-32 pb-12 text-center md:pt-40">
           <h1 className="font-display text-5xl font-normal leading-[1.02] tracking-[-0.02em] text-foreground md:text-6xl lg:text-7xl">
-            Five lines<span className="text-cyan">.</span>
-            <br />
-            Every dApp on Solana<span className="text-cyan">.</span>
+            Integrate Solana devnet verification<span className="text-cyan">.</span>
           </h1>
 
           <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-foreground/70 md:mt-8 md:text-lg">

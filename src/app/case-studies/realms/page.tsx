@@ -116,9 +116,7 @@ export default function RealmsCaseStudy() {
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
             <h1 className="font-display text-5xl font-normal leading-[1.02] tracking-[-0.02em] text-foreground md:text-6xl lg:col-span-7 lg:text-7xl">
-              Verified humans<span className="text-cyan">.</span>
-              <br />
-              Verified votes<span className="text-cyan">.</span>
+              The Realms devnet voter-weight prototype
             </h1>
 
             <div className="lg:col-span-5">
@@ -333,9 +331,9 @@ export default function RealmsCaseStudy() {
       <section>
         <div className="mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
           <h2 className="font-display text-4xl font-normal tracking-tight text-foreground md:text-6xl md:leading-[1.05]">
-            Run your DAO<span className="text-cyan">.</span>
+            Inspect the prototype<span className="text-cyan">.</span>
             <br />
-            On verified humans<span className="text-cyan">.</span>
+
           </h2>
           <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-muted md:text-lg">
             The on-chain prototype is ready for program-level testing. Proposal

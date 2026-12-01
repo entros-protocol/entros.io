@@ -1,45 +1,18 @@
 ---
-title: Entros Developer Docs
-description: Build with private human verification on Solana.
+title: Entros developer docs
+description: Run the local voice and consent firewall preview.
 ---
 
-Entros is a Solana protocol designed to prove that a wallet is operated by a returning human. Raw motion and full-resolution touch remain on the device.
+Entros is building a voice and consent firewall for AI agents. The developer preview shows a passkey approval, a single-use permit, and a signed receipt for a sample operation. It also checks local voice scoring with sample audio.
 
-These docs cover the integration paths: drop-in React components, on-chain reads, SAS attestations, Realms voter-weight, and Agent Operator Permits. They also publish the technical reference for the SDK and on-chain programs, and the public roadmap for what comes next.
+## Run the preview
 
-## Three integration paths
+If you have access to the development runtime, follow the [local setup guide](/docs/quickstart/local-developer-preview) for the passkey and sample-audio examples.
 
-Pick the path that matches your use case. Each integrator only needs one.
+Follow the [approval flow](/technology) for an overview. Read the [technical evidence](/research/voice-consent-firewall) for the tested preview paths.
 
-**Tier 1, drop-in trigger.** You want a button that takes a user from an unverified wallet to a completed Entros verification. The popup hosts the wallet connection, behavioral capture, proof, and on-chain transaction. Your app stays wallet-adapter-free until the callback arrives. Install `@entros/verify`.
+Use the [comparison guide](/compare) to choose which evidence an action needs.
 
-**Tier 2, programmatic SDK.** You want to own the verification UX: custom capture canvas, branded loading states, inline rather than popup, mobile-native. The Pulse SDK exposes the lower-level primitives the popup is built on. Install: `@entros/pulse-sdk`. Same package powers Tier 1 internally.
+## Solana devnet
 
-**Tier 3, read-only.** You display an existing Anchor, or gate something where a live capture would be more friction than the action is worth. One function call, free reads, no API key. Install: `@entros/pulse-sdk`. For anything with real stakes, pair it with a Tier 1 trigger at the point of the action.
-
-## Where to start
-
-- New to Entros? Begin with [Proof of Personhood concepts](/docs/concepts/proof-of-personhood).
-- Most integrators (Tier 1)? Drop in `<EntrosVerify />` and follow the [verification flow](/docs/integrate/verification-flow).
-- Custom UX (Tier 2)? See the [Pulse SDK reference](/docs/reference/sdk).
-- Read-only (Tier 3)? Jump to the [gate-a-route quickstart](/docs/quickstart/next-js) or [read-on-chain](/docs/integrate/read-on-chain).
-- Gating something valuable? See [what to gate on](/docs/concepts/trust-score#what-to-gate-on).
-- Comparing verification approaches? Read the [modality comparison](/compare).
-- Curious where this is going? See the [Roadmap](/docs/roadmap/current).
-
-## The shape of a Tier 3 read
-
-A read pulls one piece of on-chain state: the Anchor PDA, or an attestation issued through SAS. There is no API key, no billing relationship, no off-chain dependency. The user pays a small protocol fee at verification time. Integrators read for free.
-
-```ts
-import { verifyEntrosAttestation } from "@entros/pulse-sdk";
-
-const attestation = await verifyEntrosAttestation(walletAddress, connection);
-if (attestation?.isHuman && attestation.trustScore >= 100 && !attestation.expired) {
-  // proceed
-}
-```
-
-Two numbers, two questions. The score says how consistently this wallet has verified. Recency says how long ago it last did.
-
-For an airdrop claim, a governance vote, or another high-value action, run a verification at the action and read the Anchor afterward. The score describes verification history. The fresh result shows that the wallet passed the current Entros policy. See the [verification flow](/docs/integrate/verification-flow).
+Use the [Solana devnet archive](/docs/solana-devnet) for the published wallet verification SDK, on-chain readers, and maintained integrations.

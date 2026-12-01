@@ -1,0 +1,45 @@
+---
+title: Run the local developer preview
+description: Approve a sample action with a passkey and verify signed voice and consent results on your computer.
+---
+
+This setup is for developers with access to the development Firewall API. You need Node.js 24, Rust and Cargo, the API checkout, and the SDK preview source checkout. [Contact Entros](mailto:contact@entros.io) for runtime access.
+
+## Build the local runtime
+
+Build the development API from its checkout.
+
+```sh
+cargo build --locked -p entros-b2b-api --bin entros-firewall-api \
+  --no-default-features --features vpc-sidecar,cpu-int8,v2-fallback-harness
+```
+
+Build the SDK from its source checkout.
+
+```sh
+npm ci
+npm run build
+```
+
+Set `ENTROS_VALIDATION_DIR` to the development API checkout if it is outside the default sibling location.
+
+## Approve a sample action
+
+From the SDK checkout, run the passkey example.
+
+```sh
+node examples/starters/mcp-passkey-consent-server/server.mjs
+```
+
+Open [the local passkey preview](http://localhost:3219). Create a preview passkey and approve access to the sample report. Look for **Executed once** and **Signature verified**. The browser or authenticator stores the passkey. The preview server holds the public key in memory.
+
+## Check sample audio
+
+```sh
+node examples/starters/livekit-openai-voice-banking/local.mjs
+node examples/starters/telephony-vpc-sidecar-bridge/local.mjs
+```
+
+The WebRTC and telephony modes each send a silent sample to the local voice scorer. Both expect a signed `insufficient_signal` verdict. The examples check audio format handling and signature verification. Blind voice evaluation and live provider integrations are pending.
+
+[Read the firewall architecture](/research/voice-consent-firewall) or [find the Solana devnet guides](/docs/solana-devnet).

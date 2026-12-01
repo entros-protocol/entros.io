@@ -45,7 +45,7 @@ export default async function Page({
     <DocsPage toc={page.data.toc} full={page.data.full} lastUpdate={lastUpdate}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
-      <DocsBody>
+      <DocsBody className="[&>p]:max-w-[50ch]">
         <MDX components={getMDXComponents()} />
       </DocsBody>
     </DocsPage>

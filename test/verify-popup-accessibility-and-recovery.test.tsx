@@ -226,12 +226,12 @@ describe("Brand mark alignment across popup and OG surfaces", () => {
 });
 
 describe("in-flow privacy notice and keyboard focus discipline", () => {
-  it("exposes a reachable /privacy link inside PrivacyFooter for /verify and /embed/verify-popup", async () => {
+  it("links to the browser verification privacy notice in both verification flows", async () => {
     await act(async () => {
       root.render(<PrivacyFooter lines={PRIVACY_LINES} />);
     });
 
-    const link = container.querySelector<HTMLAnchorElement>('a[href="/privacy"]');
+    const link = container.querySelector<HTMLAnchorElement>('a[href="/privacy/solana-devnet"]');
     expect(link).not.toBeNull();
     expect(link?.textContent).toBe("Privacy notice");
     expect(link?.getAttribute("target")).toBe("_blank");
@@ -324,7 +324,7 @@ describe("desktop popup viewport hint and wallet cluster mismatch guidance", () 
 
     const alert = container.querySelector('[role="alert"]');
     expect(alert?.textContent).toContain("Switch your wallet to Solana Devnet");
-    expect(container.querySelector('a[href="/privacy"]')).not.toBeNull();
+    expect(container.querySelector('a[href="/privacy/solana-devnet"]')).not.toBeNull();
   });
 });
 

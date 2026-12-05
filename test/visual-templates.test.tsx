@@ -197,9 +197,10 @@ describe("visual-template rendering and disclosures", () => {
     expect(antispoofHtml).toContain('data-benchmark-stratum="human"');
     expect(antispoofHtml).toContain('data-benchmark-stratum="adversarial"');
     expect(antispoofHtml).toContain("0/18,020 attempts passed");
-    expect(antispoofHtml).toContain("0/12 frozen synthesis receipts");
-    expect(antispoofHtml).toContain("119/148 rows");
-    expect(antispoofHtml).toContain("2/12 human rows");
+    expect(antispoofHtml).toContain("Pending blind evaluation");
+    expect(antispoofHtml).toContain("n = 0 published rows (awaiting release)");
+    expect(antispoofHtml).not.toContain("80.41%");
+    expect(antispoofHtml).not.toContain("61.84%");
     expect(antispoofHtml).toContain("no measured population EER");
   });
 

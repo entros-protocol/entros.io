@@ -29,7 +29,7 @@ Entros separates active infrastructure from maintenance surfaces:
 ### Active Voice and Consent Firewall
 
 1. **Real-time voice liveness:** The private validator scores raw un-denoised audio in RAM with zero disk persistence and zero default voiceprint database. Live production enforces the pinned `v2 AASIST-L` anti-spoofing stage. The `entros-validation` `develop` branch implements the streaming and REST Firewall API (`/v1/voice/analyze`, `/v1/voice/stream`, Tier-B CPU sidecar). Those endpoints stay unreleased until blind-bank gates pass.
-2. **Action-bound permits (`AgentPermit`):** `@entros/verify@0.7.0` ships pure-MIT `@entros/verify/mcp` (canonical action hashing, atomic `McpNonceStore`, OpenAI Responses and HumanLayer adapters) and `@entros/verify/solana` on npm. The `develop` branches of `entros-validation` and `entros-verify` implement Web2-first `AgentPermit` v2 (Ed25519 JWS, `RFC 8785` JCS, `WebAuthn UV` step-up, `MCP 2026-07-28` MRTR, `SEP-1036`, OpenID CIBA, and `IETF SCITT` `RFC 9943` receipts). Neither npm nor PyPI publishes `v2` yet.
+2. **Action-bound permits (`AgentPermit`):** `@entros/verify@0.7.0` ships pure-MIT `@entros/verify/mcp` (canonical action hashing, atomic `McpNonceStore`, OpenAI Responses and HumanLayer adapters) and `@entros/verify/solana` on npm. The private API development branch and the public SDK source implement `AgentPermit` v2 (Ed25519 JWS, `RFC 8785` JCS, `WebAuthn UV` step-up, `MCP 2026-07-28` MRTR, `SEP-1036`, OpenID CIBA, and `IETF SCITT` `RFC 9943` receipts). Neither npm nor PyPI publishes `v2` yet.
 3. **Privacy boundary:** The voice engine clears audio buffers from RAM after scoring. Audit logs record metadata only (`request_id`, timestamp, `model_version`, verdict, signal quality, latency). In the secondary browser paired-liveness flow, raw motion and full-resolution touch stay on device. Phrase audio leaves transiently for verification and never persists.
 
 ### Security Testing and Claims Scope
@@ -43,9 +43,9 @@ The [security overview](https://entros.io/security) describes the firewall desig
 | Repo | Status | Purpose |
 |---|---|---|
 | [`entros.io`](https://github.com/entros-protocol/entros.io) | Active (Public) | Website, documentation, research paper, and secondary `/lab/paired-liveness` routes |
-| [`entros-verify`](https://github.com/entros-protocol/entros-verify) | Active (Public) | Pure-MIT `@entros/verify` SDK (TypeScript on npm, Python `entros-verify` on `develop`) |
+| [`entros-verify`](https://github.com/entros-protocol/entros-verify) | Active (Public) | Pure-MIT `@entros/verify` SDK (TypeScript 0.7.0 on npm, TypeScript and Python 1.0 preview source in the repository) |
 | `entros-validation` | Active (Private) | Voice anti-spoofing ONNX runtime, `AgentPermit` v2 issuer, and Firewall API |
-| `entros-redteam` | Active (Private) | Sealed Adversarial Blind Bank, model distillation, and red-team suites |
+| `entros-redteam` | Active (Private) | Blind-bank custody, model distillation, and evaluation suites |
 | [`pulse-sdk`](https://github.com/entros-protocol/pulse-sdk) | Secondary R&D (Public) | Browser paired-liveness capture and proving SDK (`@entros/pulse-sdk` on npm) |
 | [`protocol-core`](https://github.com/entros-protocol/protocol-core) | Maintenance (Public) | Solana devnet Anchor programs (`entros-anchor`, `entros-verifier`, `entros-registry`) |
 | [`circuits`](https://github.com/entros-protocol/circuits) | Maintenance (Public) | Groth16 commitment-opening and bounded Hamming-distance circuit |
@@ -68,7 +68,7 @@ npm install @entros/verify
 ```ts
 import {
   createMcpApprovalGate,
-  createInMemoryMcpNonceStore,
+  createInMemoryNonceStore,
 } from "@entros/verify/mcp";
 ```
 

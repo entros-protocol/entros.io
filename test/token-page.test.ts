@@ -82,12 +82,11 @@ describe("/token factual record, navigation cleanup, and /roadmap alignment", ()
 
     expect(tokenMetadata.title).toBe("Token");
     expect(tokenMetadata.description).toBe(
-      "The $ENTROS mint on Solana and the Entros product roadmap.",
+      "On-chain parameters for the $ENTROS Solana SPL mint.",
     );
     expect(STATIC_OG_ROUTES["/token"]).toEqual({
       title: "Token",
-      description:
-        "The $ENTROS mint on Solana and the Entros product roadmap.",
+      description: "On-chain parameters for the $ENTROS Solana SPL mint.",
     });
 
     expect(roadmapMetadata.title).toBe("Roadmap");
@@ -109,7 +108,7 @@ describe("/token factual record, navigation cleanup, and /roadmap alignment", ()
     expect(parseHtml(html).querySelector("h1")?.textContent).toBe("$ENTROS token");
   });
 
-  it("renders the mint and product roadmap without the retired introduction or lock section", () => {
+  it("renders the mint parameters and separation note without the product roadmap or retired sections", () => {
     const html = renderToStaticMarkup(createElement(Token));
     const page = parseHtml(html);
     const text = visibleText(html);
@@ -127,11 +126,11 @@ describe("/token factual record, navigation cleanup, and /roadmap alignment", ()
     expect(text).not.toContain("On-chain parameters");
     expect(text).not.toMatch(/decoupl|founder bought tokens/i);
     expect(text).toContain("Mint and freeze authorities Revoked");
-    const roadmap = page.querySelector('section[aria-labelledby="token-product-roadmap"]');
-    expect(roadmap?.querySelector('a[href="/roadmap"]')).not.toBeNull();
-    expect([...roadmap?.querySelectorAll("dt") ?? []].map((stage) => stage.textContent)).toEqual([
-      "Developer preview", "In development", "Planned",
-    ]);
+    expect(text).toContain(
+      "Entros verification products, API billing, and product roadmaps do not require or use $ENTROS.",
+    );
+    expect(page.querySelector('section[aria-labelledby="token-product-roadmap"]')).toBeNull();
+    expect(html).not.toContain('href="/roadmap"');
     expect(html).not.toContain('href="/verify"');
   });
 

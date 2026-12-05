@@ -1,6 +1,6 @@
 # Entros Protocol - Public Security and Quality Record
 
-Last reviewed: 2026-09-04
+Current scope reviewed December 5, 2026. The dated devnet results below come from the September 4 record.
 
 This file publishes the current security posture and selected resolved work.
 It does not mirror the private audit tracker.
@@ -8,18 +8,25 @@ It does not mirror the private audit tracker.
 Private findings stay private until a fix has shipped and disclosure is safe.
 The public record omits attack procedures, detector thresholds, scoring weights, and unresolved weaknesses.
 
-## Current status
+## Current scope
 
-- Entros is a research-grade proof-of-personhood protocol running on Solana devnet.
-- Three core programs and the Realms voter-weight prototype run on devnet.
-- `@entros/pulse-sdk` `4.9.2` is the current browser SDK release.
-- `@entros/verify` `0.1.1` is the current React integration release.
-- The core programs use Anchor `1.1.2`.
-- The Realms voter-weight program uses Anchor `0.32.1`.
-- The validator reports projection current `1` and minimum supported `0`.
+Entros is developing voice liveness and passkey approval for sensitive agent actions. The developer preview demonstrates passkey approval for a sample action and verification of its signed receipt. Production voice benchmarks and the 1.0 firewall packages remain pending. [Technical evidence](https://entros.io/research/voice-consent-firewall) · [SDK source and release status](https://github.com/entros-protocol/entros-verify)
+
+The published TypeScript verifier is version 0.7.0. The Solana devnet interfaces remain available. [npm release](https://www.npmjs.com/package/@entros/verify)
+
+## September 4 devnet record
+
+The following versions and measurements describe the devnet release reviewed on that date.
+
+- Three core programs and the Realms voter-weight prototype ran on devnet.
+- `@entros/pulse-sdk` `4.9.2` was the browser SDK release.
+- `@entros/verify` `0.1.1` was the React integration release.
+- The core programs used Anchor `1.1.2`.
+- The Realms voter-weight program used Anchor `0.32.1`.
+- The validator reported projection version `1` with `0` as its minimum supported version.
 - Mainnet remains gated on hardening, ceremony, external audit, and operational readiness.
 
-The owner completed one hosted verification after the latest validator release.
+The owner completed one hosted verification after that validator release.
 The service path and devnet transaction succeeded.
 
 That result proves one accepted flow.
@@ -30,7 +37,7 @@ It does not establish capacity, physical-device parity, population accuracy, or 
 The browser path evaluates evidence supplied by the browser client.
 It has no trusted sensor provenance.
 
-The current vector contains 308 derived features across voice, motion, and touch.
+The reviewed vector contained 308 derived features across voice, motion, and touch.
 Raw motion and full-resolution touch samples stay on the device.
 
 Phrase audio reaches the validator for transient transcription and acoustic checks.
@@ -71,7 +78,7 @@ Native device and application integrity evidence remains roadmap work.
 - Service startup checks required production configuration and database state.
 - The validator stores operational similarity records in PostgreSQL.
 - Logs redact sensitive feature values and authorization material.
-- Attestation signing uses a dedicated authority in the current hosted environment.
+- The hosted devnet environment used a dedicated attestation-signing authority at the September review.
 
 ### Adversarial testing
 
@@ -81,7 +88,7 @@ The public security page reports aggregate results after fixes ship.
 Published results apply only to their recorded models, fixtures, projection, and configuration.
 They do not support a general claim that every bot or synthetic input fails.
 
-## Open release gates
+## Devnet release gates recorded September 4
 
 - Complete a multi-party circuit ceremony before mainnet.
 - Complete an external security audit before mainnet.

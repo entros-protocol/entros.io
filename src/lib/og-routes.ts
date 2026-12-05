@@ -62,8 +62,7 @@ export const STATIC_OG_ROUTES: Readonly<Record<string, StaticOgRouteEntry>> = {
   },
   "/token": {
     title: "Token",
-    description:
-      "The $ENTROS mint on Solana and the Entros product roadmap.",
+    description: "On-chain parameters for the $ENTROS Solana SPL mint.",
   },
   "/lab/paired-liveness": {
     title: "Paired Liveness Lab",

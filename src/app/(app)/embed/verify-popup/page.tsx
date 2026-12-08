@@ -1,7 +1,9 @@
 import { isAllowedIntegrator, isIntegratorDiagnosticsEnabled } from "@/lib/embed/integrator-allowlist";
 import { parseEmbedParams } from "@/lib/embed/url-params";
+import { LIVE_VERIFICATION_OPEN } from "@/lib/live-verification";
 import { PopupContent } from "@/components/embed/popup-content";
 import { PopupError } from "@/components/embed/popup-error";
+import { PopupOffline } from "@/components/embed/popup-offline";
 import { PopupShell } from "@/components/embed/popup-shell";
 
 /**
@@ -49,6 +51,17 @@ export default async function EmbedVerifyPopupPage({
     return (
       <PopupShell>
         <PopupError />
+      </PopupShell>
+    );
+  }
+
+  if (!LIVE_VERIFICATION_OPEN) {
+    return (
+      <PopupShell>
+        <PopupOffline
+          parentOrigin={parsed.params.parentOrigin}
+          requestId={parsed.params.requestId}
+        />
       </PopupShell>
     );
   }

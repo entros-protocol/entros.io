@@ -172,20 +172,18 @@ describe("verify signing guidance and SAS isolation", () => {
     }
   });
 
-  it("aligns restored /verify page metadata, hero copy, and OG route catalog", () => {
+  it("aligns /verify page metadata, hero copy, and OG route catalog", () => {
     const verifyPage = readFileSync(
       path.resolve(__dirname, "../src/app/(app)/verify/page.tsx"),
       "utf8",
     );
     const ogDescription = STATIC_OG_ROUTES["/verify"]?.description ?? "";
-    const expectedDescription =
-      "Verify your wallet on Solana devnet: three short rounds of voice, touch and motion, then one signature.";
+    const expectedOfflineDescription =
+      "Interactive local preview of the legacy Solana devnet browser verification flow. Live validation services are offline.";
 
-    expect(verifyPage).toContain(expectedDescription);
-    expect(ogDescription).toBe(expectedDescription);
-    expect(verifyPage).toContain(
-      "Three short rounds, then one signature on Solana devnet.",
-    );
+    expect(verifyPage).toContain(expectedOfflineDescription);
+    expect(ogDescription).toBe(expectedOfflineDescription);
+    expect(verifyPage).toContain("Live verification is offline.");
     for (const source of [verifyPage, ogDescription]) {
       expect(source).not.toContain("—");
     }

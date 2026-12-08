@@ -67,7 +67,7 @@ export const STATIC_OG_ROUTES: Readonly<Record<string, StaticOgRouteEntry>> = {
   "/lab/paired-liveness": {
     title: "Paired Liveness Lab",
     description:
-      "Experimental Solana devnet paired voice, touch, and motion browser liveness prototype.",
+      "Local visual preview of the legacy Solana devnet paired voice, touch, and motion prototype. Live validation services are offline.",
   },
   "/integrate": {
     title: "Integrate Solana devnet verification",
@@ -76,7 +76,7 @@ export const STATIC_OG_ROUTES: Readonly<Record<string, StaticOgRouteEntry>> = {
   "/verify": {
     title: "Verify",
     description:
-      "Verify your wallet on Solana devnet: three short rounds of voice, touch and motion, then one signature.",
+      "Interactive local preview of the legacy Solana devnet browser verification flow. Live validation services are offline.",
   },
   "/dashboard": {
     title: "Dashboard",

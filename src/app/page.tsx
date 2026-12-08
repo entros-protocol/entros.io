@@ -25,14 +25,24 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
           <div className="grid gap-2.5 md:grid-cols-2">
             {capabilities.map(({ href, title, description }) => (
-              <Link key={href} href={href} className="flex min-h-44 flex-col justify-between gap-6 bg-background p-6 hover:bg-surface-hover">
+              <Link
+                key={href}
+                href={href}
+                className="group flex min-h-44 flex-col justify-between gap-6 bg-background p-6 forced-colors:border forced-colors:border-[CanvasText]"
+              >
                 <div>
-                  <h2 className="font-display text-xl">{title}</h2>
+                  <h2 className="font-display text-xl text-foreground transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:text-cyan motion-reduce:transition-none">
+                    {title}
+                  </h2>
                   <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-muted">
                     {description}
                   </p>
                 </div>
-                <ArrowRight size={18} className="text-cyan" aria-hidden="true" />
+                <ArrowRight
+                  size={18}
+                  className="text-cyan transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
               </Link>
             ))}
           </div>

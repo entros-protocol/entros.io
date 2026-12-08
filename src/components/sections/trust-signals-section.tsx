@@ -28,7 +28,7 @@ export function TrustSignalsSection() {
               <>
                 <div className="flex items-start justify-between gap-4">
                   <Icon className="h-10 w-10 text-foreground/80" />
-                  <ArrowUpRight className="h-4 w-4 text-muted transition-colors duration-150 ease-out group-hover:text-cyan group-focus-visible:text-cyan motion-reduce:transition-none" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-muted transition-[color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan group-focus-visible:text-cyan motion-reduce:transform-none motion-reduce:transition-none" aria-hidden="true" />
                 </div>
 
                 <h3 className="mt-8 font-display text-xl font-medium tracking-tight text-foreground">
@@ -44,7 +44,7 @@ export function TrustSignalsSection() {
             );
 
             const cellClass =
-              "group block bg-surface p-8 transition-colors duration-150 hover:bg-surface-hover motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText]";
+              "group block bg-surface p-8 forced-colors:border forced-colors:border-[CanvasText]";
 
             return isExternal ? (
               <a

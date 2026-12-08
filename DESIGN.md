@@ -125,7 +125,7 @@ Global rules in force (from the owner's `design-md` skill, unless an exception b
 - No floating horizontal separator lines above footers or between sections. Separate with space or a surface step.
 - No button outlines. Primary buttons take solid fill, and secondary buttons take a clean neutral surface step.
 - Icons beside text align optically on the horizontal axis (even icon sizes plus `text-box: trim-both cap alphabetic` on single-line labels, verified by eye on rendered pixels).
-- Reserve hover light-up effects strictly for clickable buttons, links and interactive controls. Never add hover highlights to static cards, panels, charts or non-interactive table rows.
+- Reserve hover background fill shifts strictly for compact buttons and icon controls. Keep large cards, capability boxes, and panels at a steady background fill on hover, signaling interactivity on their title ink and directional arrow icon only. Never add hover highlights to static panels, charts or non-interactive table rows.
 - No eyebrows, kickers or announcement pills. Use sentence case. Allow all caps only for short codes of four characters or fewer.
 - No em dashes in product copy. Keep interface text weight at 400 or more.
 - Keep motion at 300ms or less, ease-out, two entrance groups at most, press scale 0.96, and a static version under reduced motion.

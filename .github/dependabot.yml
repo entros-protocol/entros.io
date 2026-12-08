@@ -11,3 +11,8 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
+    groups:
+      # fumadocs-ui pins an exact fumadocs-core version, so they must bump together.
+      fumadocs:
+        patterns:
+          - "fumadocs-*"
